@@ -1,0 +1,684 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import {
+  Award, ShieldCheck, HeartPulse, Sparkles, User, Linkedin, Mail,
+  CheckCircle2, Factory, Microscope, Layers, Compass, Leaf, Target,
+  Eye, Building2, FlaskConical, Scale, Zap, ArrowRight, Phone
+} from 'lucide-react';
+
+// =========================================================================
+// LEADERSHIP CONFIGURATION — SWAP CONTENT & IMAGE HERE
+// =========================================================================
+const LEADERSHIP_PHOTO = "/images/leadership.jpg";
+const LEADERSHIP_TEAM = [
+  {
+    name: "Mr. Ramesh Modi",
+    designation: "Managing Director & Founder",
+    bio: "A pharmaceutical veteran with decades of experience in Ayurvedic and Unani formulation, Mr. Ramesh Modi founded MODI LIFESCIENCE with an unwavering commitment to authentic, high-standard, and accessible healthcare solutions across India.",
+    credentials: "Senior Healthcare Executive | GMP & Quality Compliance",
+  },
+  {
+    name: "Mr. Anuj Modi",
+    designation: "Director — Business Development",
+    bio: "Driving MODI LIFESCIENCE's national expansion strategy, Mr. Anuj Modi leads third-party manufacturing partnerships, B2B distribution, and strategic growth for the next generation of the company.",
+    credentials: "Business Strategy | Pharma Distribution & Partnerships",
+  },
+];
+
+const TIMELINE_MILESTONES = [
+  {
+    year: "2026",
+    title: "Company Incorporation & Foundation",
+    desc: "MODI LIFESCIENCE PRIVATE LIMITED officially incorporated in Rajasthan (CIN: U21003RJ2026PTC112321) with a mission to bridge classical Ayurveda and modern pharma standards.",
+    tag: "Milestone"
+  },
+  {
+    year: "2026",
+    title: "Facility Commissioning & GMP Setup",
+    desc: "Established state-of-the-art manufacturing plant with dedicated cleanrooms, automated tableting and syrup lines, and modern analytical testing labs.",
+    tag: "Infrastructure"
+  },
+  {
+    year: "2026",
+    title: "ISO 9001:2015 & Quality Certifications",
+    desc: "Achieved international quality certification for standardized manufacturing procedures and rigorous batch safety testing protocols.",
+    tag: "Compliance"
+  },
+  {
+    year: "2026+",
+    title: "Catalogue Expansion to 33+ Formulations",
+    desc: "Rollout of comprehensive therapeutic portfolio across Tablets, Syrups, Injections, Capsules, Dry Syrups, Gels, and Nano Shots.",
+    tag: "Growth"
+  }
+];
+
+const CORE_VALUES = [
+  {
+    icon: ShieldCheck,
+    title: "Uncompromising Integrity",
+    desc: "Ethical pharmaceutical practices, honest labeling, and strict compliance with national & international standards."
+  },
+  {
+    icon: Sparkles,
+    title: "Clinical Purity",
+    desc: "Every herbal extract and chemical intermediate is 100% tested for identity, potency, and heavy metal absence."
+  },
+  {
+    icon: Microscope,
+    title: "Modern Innovation",
+    desc: "Combining centuries-old botanical wisdom with contemporary nano-emulsion and sustained-release delivery systems."
+  },
+  {
+    icon: Target,
+    title: "Patient-Centric Efficacy",
+    desc: "Formulations engineered for superior bioavailability, therapeutic speed, and zero compromise on safety."
+  },
+  {
+    icon: Leaf,
+    title: "Sustainable Sourcing",
+    desc: "Eco-friendly botanical procurement supporting sustainable farming communities and biodiversity conservation."
+  },
+  {
+    icon: Scale,
+    title: "Affordable Healthcare",
+    desc: "Providing premium quality pharmaceutical and Ayurvedic treatments accessible to millions across India."
+  }
+];
+
+const DEPARTMENTS = [
+  {
+    title: "Research & Development (R&D)",
+    desc: "Formulation chemistry, stability validation, and herbal extract standardization.",
+    icon: Microscope,
+    color: "blue"
+  },
+  {
+    title: "Production & Manufacturing",
+    desc: "Automated solid, liquid, and sterile parenteral production lines adhering to GMP.",
+    icon: Factory,
+    color: "emerald"
+  },
+  {
+    title: "Quality Assurance & QC",
+    desc: "HPLC, dissolution testing, microbiology, and in-process quality control.",
+    icon: ShieldCheck,
+    color: "purple"
+  },
+  {
+    title: "Regulatory Affairs",
+    desc: "Filing drug licenses, pharmacopoeial documentation, and regulatory dossiers.",
+    icon: Scale,
+    color: "orange"
+  },
+  {
+    title: "Supply Chain & Distribution",
+    desc: "Temperature-controlled warehousing, logistics, and pan-India dispatch network.",
+    icon: Layers,
+    color: "blue"
+  }
+];
+
+const INFRASTRUCTURE_HIGHLIGHTS = [
+  {
+    title: "Automated Tableting & Coating",
+    desc: "High-speed rotary tablet presses with precision weight control and aqueous film coating."
+  },
+  {
+    title: "Liquid Oral Filling & Capping",
+    desc: "Sterile automated liquid bottling lines for syrups and oral suspensions with online labelling."
+  },
+  {
+    title: "Analytical Testing Laboratories",
+    desc: "Equipped with advanced spectrophotometers, stability chambers, and microbiology test suites."
+  },
+  {
+    title: "Parenteral & Injectable Facility",
+    desc: "Aseptic sterile filling units for ampoules and vials following strict particulate standards."
+  }
+];
+
+export default function About() {
+  return (
+    <div className="bg-slate-50 overflow-x-hidden">
+      {/* 1. HERO — Two-column layout (Reference C style) */}
+      <section className="relative min-h-[100svh] md:min-h-[88vh] flex items-center overflow-hidden bg-blue-950">
+        {/* Background fill with gradient cover */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.75, ease: 'easeOut' }}
+          className="absolute inset-0 z-0 pointer-events-none"
+        >
+          <img
+            src="/images/team.jpg"
+            alt="MODI LIFESCIENCE Team & Facility"
+            className="w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-950/88 to-blue-950/25" />
+        </motion.div>
+
+        {/* Ambient glow */}
+        <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none z-0" />
+
+        <div className="container mx-auto px-4 md:px-8 z-10 relative max-w-7xl py-20 md:py-24">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+
+            {/* LEFT: Text content */}
+            <div className="text-white space-y-5 md:space-y-7 pt-8 pb-6 lg:py-0">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+              >
+                <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
+                  <Building2 className="w-3.5 h-3.5" /> CIN: U21003RJ2026PTC112321 · Rajasthan, India
+                </span>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.2 }}
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight"
+              >
+                Driven by Purpose,{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-300">
+                  Guided by Purity
+                </span>
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.32 }}
+                className="text-base md:text-lg text-blue-100 leading-relaxed max-w-xl"
+              >
+                A pioneering pharmaceutical and Ayurvedic manufacturing enterprise dedicated to therapeutic purity, clinical excellence, and accessible natural healthcare across India.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.42 }}
+                className="flex flex-col sm:flex-row gap-4"
+              >
+                <Link
+                  to="/products"
+                  className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg shadow-emerald-600/30 text-sm"
+                >
+                  View Our Products <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white px-8 py-3.5 rounded-xl font-semibold transition-all backdrop-blur-sm text-sm"
+                >
+                  Get in Touch
+                </Link>
+              </motion.div>
+            </div>
+
+            {/* RIGHT: team.jpg with floating credential cards */}
+            <div className="relative hidden lg:flex items-center justify-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.75, delay: 0.15, ease: 'easeOut' }}
+                className="relative w-full max-w-lg"
+              >
+                <div className="rounded-3xl overflow-hidden shadow-2xl border-2 border-white/10 aspect-[4/5]">
+                  <img
+                    src="/images/team.jpg"
+                    alt="MODI LIFESCIENCE Leadership & Team"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-blue-950/50 via-transparent to-transparent" />
+                </div>
+
+                {/* Floating: 2026 Founded badge */}
+                <motion.div
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md px-5 py-3 rounded-2xl border border-white shadow-xl text-slate-900"
+                >
+                  <div className="text-xl font-black text-blue-900">2026</div>
+                  <div className="text-xs text-slate-600 font-semibold">Established in Rajasthan</div>
+                </motion.div>
+              </motion.div>
+
+              {/* Floating credential cards on right edge */}
+              <div className="absolute -right-4 top-1/2 -translate-y-1/2 flex flex-col gap-4">
+                {[
+                  { label: 'ISO 9001:2015 Certified', sub: 'Quality Management System', icon: Award },
+                  { label: 'GMP & WHO-GMP Certified', sub: 'Manufacturing Excellence', icon: ShieldCheck },
+                ].map((card, i) => {
+                  const CardIcon = card.icon;
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: 30 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.5, delay: 0.55 + i * 0.18 }}
+                    >
+                      <motion.div
+                        animate={{ y: [0, i % 2 === 0 ? -4 : 4, 0] }}
+                        transition={{ duration: 3.8 + i * 0.5, repeat: Infinity, ease: 'easeInOut' }}
+                        className="bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3 shadow-xl border border-slate-100 flex items-center gap-3 min-w-[210px]"
+                      >
+                        <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">
+                          <CardIcon className="w-4.5 h-4.5" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold text-slate-900 leading-tight">{card.label}</p>
+                          <p className="text-xs text-slate-500 leading-tight">{card.sub}</p>
+                        </div>
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. OUR STORY SECTION */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="flex flex-col lg:flex-row gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55 }}
+              className="lg:w-1/2 space-y-5"
+            >
+              <span className="text-xs font-bold text-green-700 uppercase tracking-widest bg-green-50 px-3.5 py-1 rounded-full border border-green-100 inline-block">
+                Our Heritage & Vision
+              </span>
+              <h2 className="text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
+                Ancient Heritage Meets Cutting-Edge Science
+              </h2>
+              <p className="text-slate-600 leading-relaxed text-base">
+                MODI LIFESCIENCE PRIVATE LIMITED was established with a singular vision: to bridge the gap between ancient Ayurvedic wisdom and modern healthcare needs. Based in Rajasthan, India, we specialize in the precision manufacture of high-quality Ayurvedic, Unani, and allopathic pharmaceutical preparations.
+              </p>
+              <p className="text-slate-600 leading-relaxed text-base">
+                Over the years, we have built a stellar reputation for uncompromising quality, authentic formulations, and rigorous testing standards. Our facility is equipped with modern machinery while maintaining the sanctity of traditional preparation methods.
+              </p>
+              <div className="grid grid-cols-2 gap-4 pt-2">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div className="text-2xl font-black text-blue-900">ISO 9001:2015</div>
+                  <div className="text-xs text-slate-500 font-medium mt-0.5">Certified Manufacturing</div>
+                </div>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div className="text-2xl font-black text-emerald-700">100% Tested</div>
+                  <div className="text-xs text-slate-500 font-medium mt-0.5">Batch Quality Assurance</div>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55 }}
+              className="lg:w-1/2 relative"
+            >
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-100">
+                <img src="/images/manufacturing.jpg" alt="Manufacturing Facility" className="w-full object-cover h-[420px]" />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. COMPANY TIMELINE & MILESTONES */}
+      <section className="py-20 bg-slate-50 border-y border-slate-200">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-blue-700 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+              Corporate Journey
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+              Key Milestones & Growth
+            </h2>
+            <p className="text-slate-600 mt-2 max-w-xl mx-auto">
+              Our continuous trajectory of pharmaceutical excellence, facility scaling, and compliance achievements.
+            </p>
+          </div>
+
+          <div className="relative">
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-600 via-emerald-500 to-blue-900 hidden sm:block" />
+            <div className="space-y-6">
+              {TIMELINE_MILESTONES.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: i * 0.1 }}
+                  className="flex gap-6 pl-0 sm:pl-20 relative"
+                >
+                  <div className="absolute left-0 top-3 w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-900 to-emerald-600 text-white flex flex-col items-center justify-center font-bold shadow-lg hidden sm:flex">
+                    <span className="text-xs text-emerald-200 uppercase font-semibold">{item.tag}</span>
+                    <span className="text-sm font-extrabold">{item.year}</span>
+                  </div>
+                  <div className="bg-white rounded-2xl p-6 flex-1 border border-slate-200 shadow-xs hover:border-blue-300 transition-all">
+                    <div className="flex items-center justify-between mb-2">
+                      <h3 className="font-extrabold text-slate-900 text-base">{item.title}</h3>
+                      <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+                        {item.year}
+                      </span>
+                    </div>
+                    <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. COMPANY LEADERSHIP */}
+      <section className="py-20 bg-white relative overflow-hidden">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-xs font-bold text-blue-800 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+              Executive Governance
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Company Leadership
+            </h2>
+            <p className="text-slate-600 text-sm md:text-base mt-2">
+              Driven by dedicated healthcare professionals committed to ethical manufacturing, clinical purity, and accessible healthcare solutions.
+            </p>
+          </div>
+
+          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 rounded-3xl overflow-hidden text-white shadow-2xl relative border border-slate-800">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="flex flex-col lg:flex-row relative z-10">
+              {/* Leadership Portrait Photo */}
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+                className="lg:w-2/5 xl:w-1/3 flex-shrink-0 relative"
+              >
+                <div className="relative h-80 sm:h-96 lg:h-full min-h-[420px] overflow-hidden">
+                  <img
+                    src={LEADERSHIP_PHOTO}
+                    alt="MODI LIFESCIENCE Leadership"
+                    className="w-full h-full object-cover object-top"
+                    onError={(e: any) => { e.target.src = '/images/team.jpg'; }}
+                  />
+                  {/* Dark gradient overlay at bottom on mobile */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-slate-900/40" />
+                </div>
+              </motion.div>
+
+              {/* Leader Details — both leaders stacked */}
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+                className="flex-1 p-8 md:p-10 lg:p-12 space-y-8 flex flex-col justify-center"
+              >
+                {LEADERSHIP_TEAM.map((leader, i) => (
+                  <div key={i} className={i > 0 ? "pt-8 border-t border-white/10" : ""}>
+                    <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/20 inline-block mb-2">
+                      {leader.designation}
+                    </span>
+                    <h3 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                      {leader.name}
+                    </h3>
+                    <p className="text-xs text-blue-200 font-medium mt-1 mb-3">
+                      {leader.credentials}
+                    </p>
+                    <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                      {leader.bio}
+                    </p>
+                  </div>
+                ))}
+
+                <div className="pt-4 flex flex-wrap items-center gap-4 text-xs">
+                  <span className="flex items-center gap-1.5 text-slate-300 font-medium">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" /> GMP Compliant Manufacturing
+                  </span>
+                  <span className="flex items-center gap-1.5 text-slate-300 font-medium">
+                    <ShieldCheck className="w-4 h-4 text-emerald-400" /> Pan-India B2B Distribution
+                  </span>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. CORE VALUES SECTION (ALL 6 CARDS 100% VISIBLE & ROBUST) */}
+      <section className="py-20 bg-slate-50">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-100 mb-3 inline-block">
+              Guiding Principles
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+              Our Core Values
+            </h2>
+            <p className="text-slate-600 mt-2 max-w-xl mx-auto">
+              Six institutional values that define every formula, batch, and partnership at MODI LIFESCIENCE.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {CORE_VALUES.map((val, i) => {
+              const Icon = val.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: i * 0.07 }}
+                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-lg transition-all"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="font-extrabold text-slate-900 text-base mb-2">{val.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{val.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. MISSION & VISION */}
+      <section className="py-20 bg-white border-y border-slate-200">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="bg-gradient-to-br from-blue-900 to-blue-950 text-white p-8 rounded-3xl shadow-xl space-y-4"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-white/10 text-emerald-400 flex items-center justify-center">
+                <Target className="w-6 h-6" />
+              </div>
+              <h3 className="text-2xl font-extrabold">Our Mission</h3>
+              <p className="text-blue-100 text-sm leading-relaxed">
+                To provide safe, effective, and affordable natural healthcare solutions globally, while promoting the profound healing science of Ayurveda and Unani medicine through continuous innovation, modern manufacturing, and strict clinical standards.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="bg-gradient-to-br from-emerald-900 to-slate-950 text-white p-8 rounded-3xl shadow-xl space-y-4"
+            >
+              <div className="w-12 h-12 rounded-2xl bg-white/10 text-emerald-400 flex items-center justify-center">
+                <Eye className="w-6 h-6" />
+              </div>
+              <h3 className="text-2xl font-extrabold">Our Vision</h3>
+              <p className="text-emerald-100 text-sm leading-relaxed">
+                To be the most trusted global leader in natural and proprietary pharmaceuticals, recognized worldwide for our uncompromising commitment to purity, sustainability, and the enhancement of human health.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. MANUFACTURING INFRASTRUCTURE */}
+      <section className="py-20 bg-slate-50">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-blue-700 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+              State-of-the-Art Plant
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+              Manufacturing Infrastructure
+            </h2>
+            <p className="text-slate-600 mt-2 max-w-xl mx-auto">
+              Engineered with cleanrooms, automated dosage machinery, and controlled environmental zones.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {INFRASTRUCTURE_HIGHLIGHTS.map((inf, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs"
+              >
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3 font-extrabold text-sm">
+                  0{i + 1}
+                </div>
+                <h4 className="font-bold text-slate-900 text-sm mb-1.5">{inf.title}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{inf.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-2xl overflow-hidden shadow-md h-56">
+              <img src="/images/manufacturing.jpg" alt="Manufacturing Plant" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-md h-56">
+              <img src="/images/lab.jpg" alt="Quality Control Lab" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-md h-56">
+              <img src="/images/products.jpg" alt="Finished Formulations" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. QUALITY & COMPLIANCE SECTION */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-100 mb-3 inline-block">
+              Zero-Tolerance Quality
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+              4-Stage Quality Control Protocol
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
+            {[
+              { stage: "Stage 1", title: "Raw Material QC", desc: "Chromatographic identification, heavy metals, microbial limits, and botanical purity." },
+              { stage: "Stage 2", title: "In-Process Checks", desc: "Continuous monitoring of granulation, tablet hardness, dissolution rate, and viscosity." },
+              { stage: "Stage 3", title: "Finished Goods Assay", desc: "Assay of active ingredients, uniformity of dosage units, and leak testing." },
+              { stage: "Stage 4", title: "Stability & Shelf Life", desc: "Accelerated & real-time stability chambers validating shelf life and packaging seal." },
+            ].map((st, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: i * 0.08 }}
+                className="p-5 rounded-2xl bg-slate-50 border border-slate-200"
+              >
+                <span className="text-xs font-extrabold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+                  {st.stage}
+                </span>
+                <h4 className="font-bold text-slate-900 text-sm mb-1.5">{st.title}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{st.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. DEPARTMENTS OVERVIEW */}
+      <section className="py-20 bg-slate-50 border-t border-slate-200">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-14">
+            <span className="text-xs font-bold text-purple-700 uppercase tracking-widest bg-purple-50 px-3.5 py-1 rounded-full border border-purple-100 mb-3 inline-block">
+              Organizational Divisions
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
+              Our Core Departments
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {DEPARTMENTS.map((d, i) => {
+              const Icon = d.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: i * 0.06 }}
+                  className="bg-white rounded-2xl p-5 border border-slate-200 text-center flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto mb-3">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <h4 className="font-bold text-slate-900 text-sm mb-1">{d.title}</h4>
+                    <p className="text-xs text-slate-500 leading-relaxed">{d.desc}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. CTA SECTION */}
+      <section className="py-20 bg-gradient-to-r from-blue-900 to-slate-900 text-white text-center">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-4">
+            Why Partner With MODI LIFESCIENCE?
+          </h2>
+          <p className="text-blue-100 mb-8 text-base">
+            From formulation R&D to pan-India bulk supply — partner with a manufacturer committed to clinical excellence, regulatory transparency, and punctual delivery.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link to="/contact" className="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all text-sm">
+              Schedule a Discussion
+            </Link>
+            <Link to="/services" className="px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 backdrop-blur-md transition-all text-sm">
+              Explore Contract Services
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
