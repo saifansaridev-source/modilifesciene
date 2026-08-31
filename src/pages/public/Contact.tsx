@@ -14,28 +14,36 @@ const DEPARTMENTS = [
     title: "Sales & Business Development",
     desc: "For product inquiries, pricing, bulk orders, and new business partnerships.",
     email: "sales@modilifescience.com",
-    color: "blue",
+    bg: "bg-[#EEF0FB]",
+    color: "text-[#2E3092]",
+    border: "border-[#2E3092]/20",
   },
   {
     icon: Building2,
     title: "Contract Manufacturing",
     desc: "Discuss third-party manufacturing, custom formulation projects, and timelines.",
     email: "manufacturing@modilifescience.com",
-    color: "emerald",
+    bg: "bg-[#EDF8EE]",
+    color: "text-[#39B54A]",
+    border: "border-[#39B54A]/20",
   },
   {
     icon: FileText,
     title: "Regulatory & Compliance",
     desc: "Drug licensing queries, regulatory dossier requests, and compliance documentation.",
     email: "regulatory@modilifescience.com",
-    color: "purple",
+    bg: "bg-[#E8F6FC]",
+    color: "text-[#29ABE2]",
+    border: "border-[#29ABE2]/20",
   },
   {
     icon: Headphones,
     title: "Customer Support",
     desc: "General questions, order tracking, complaints, and after-sale assistance.",
     email: "support@modilifescience.com",
-    color: "orange",
+    bg: "bg-[#FDF0F1]",
+    color: "text-[#ED1C24]",
+    border: "border-[#ED1C24]/20",
   },
 ];
 
@@ -45,13 +53,6 @@ const FAQS = [
   { q: "Do you offer product samples before bulk ordering?", a: "Absolutely. Sample development is part of our standard contract manufacturing workflow. Contact our sales team to initiate sample request." },
   { q: "What information should I provide when inquiring about contract manufacturing?", a: "Please share your product type, formulation details (if available), targeted pack size, approximate annual requirement, and any regulatory requirements (state, national, or export)." },
 ];
-
-const colorMap: Record<string, string> = {
-  blue: "bg-blue-100 text-blue-700 border-blue-200",
-  emerald: "bg-emerald-100 text-emerald-700 border-emerald-200",
-  purple: "bg-purple-100 text-purple-700 border-purple-200",
-  orange: "bg-orange-100 text-orange-700 border-orange-200",
-};
 
 export default function Contact() {
   const [name, setName] = useState('');
@@ -69,7 +70,7 @@ export default function Contact() {
     await new Promise(r => setTimeout(r, 1200));
     toast.success('Message sent! We\'ll respond within 24 hours.', {
       duration: 5000,
-      style: { borderRadius: '12px', background: '#064e3b', color: '#fff', fontWeight: 600 },
+      style: { borderRadius: '12px', background: '#1F2066', color: '#fff', fontWeight: 600 },
     });
     setName(''); setEmail(''); setPhone(''); setSubject(''); setMessage('');
     setSubmitting(false);
@@ -79,9 +80,8 @@ export default function Contact() {
     <div className="bg-slate-50 overflow-x-hidden">
       <Toaster position="top-right" />
 
-      {/* 1. HERO WITH ANIMATED IMAGE & STAGGERED HEADLINE */}
-      <section className="relative bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 text-white py-16 md:py-28 overflow-hidden min-h-[50vh] flex items-center">
-        {/* Animated Background Image */}
+      {/* 1. HERO */}
+      <section className="relative bg-[#12133D] text-white py-16 md:py-28 overflow-hidden min-h-[50vh] flex items-center">
         <motion.div
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -93,11 +93,15 @@ export default function Contact() {
             alt="Quality Facility"
             className="w-full h-full object-cover object-center"
           />
-          {/* Brand Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-950/97 via-blue-900/88 to-blue-900/50" />
+          <div 
+            className="absolute inset-0"
+            style={{
+              background: 'linear-gradient(135deg, rgba(30,32,101,0.95) 0%, rgba(46,48,146,0.88) 50%, rgba(41,171,226,0.45) 100%)'
+            }}
+          />
         </motion.div>
 
-        <div className="absolute -top-32 right-0 w-96 h-96 bg-emerald-500/8 rounded-full blur-3xl pointer-events-none z-0" />
+        <div className="absolute -top-32 right-0 w-96 h-96 bg-[#29ABE2]/10 rounded-full blur-3xl pointer-events-none z-0" />
         
         <div className="container mx-auto px-4 text-center relative z-10 max-w-3xl">
           <motion.div
@@ -105,8 +109,8 @@ export default function Contact() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
           >
-            <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-5 backdrop-blur-md">
-              <ShieldCheck className="w-3.5 h-3.5" /> We're Here to Help
+            <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-[#39B54A]/20 border border-[#39B54A]/40 text-[#52C762] text-xs font-semibold uppercase tracking-wider mb-5 backdrop-blur-md">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#39B54A]" /> We're Here to Help
             </span>
           </motion.div>
 
@@ -116,19 +120,18 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="text-3xl sm:text-4xl md:text-6xl font-extrabold leading-tight mb-4 md:mb-5 tracking-tight"
           >
-            Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-300">Touch</span>
+            Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29ABE2] to-[#39B54A]">Touch</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.38 }}
-            className="text-base md:text-lg text-blue-100 max-w-2xl mx-auto leading-relaxed mb-6 md:mb-8"
+            className="text-base md:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed mb-6 md:mb-8"
           >
             Whether you're exploring contract manufacturing, placing a bulk order, or have a general question — our team at MODI LIFESCIENCE is ready to assist.
           </motion.p>
 
-          {/* Hero trust badge row */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -144,7 +147,7 @@ export default function Contact() {
               const BadgeIcon = b.icon;
               return (
                 <div key={i} className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
-                  <BadgeIcon className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                  <BadgeIcon className="w-3.5 h-3.5 text-[#29ABE2] flex-shrink-0" />
                   <span className="text-xs font-semibold text-white/90">{b.label}</span>
                 </div>
               );
@@ -153,7 +156,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* B2B PARTNERSHIP CALLOUT — Reference B reframed */}
+      {/* B2B PARTNERSHIP CALLOUT */}
       <section className="py-8 bg-slate-50">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div
@@ -161,20 +164,20 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-gradient-to-r from-blue-900 to-blue-950 rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 shadow-2xl"
+            className="bg-gradient-to-r from-[#2E3092] via-[#24267A] to-[#1E2065] rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 shadow-2xl text-white"
           >
             <div className="w-16 h-16 rounded-2xl bg-white/15 text-white flex items-center justify-center flex-shrink-0">
-              <Building2 className="w-8 h-8" />
+              <Building2 className="w-8 h-8 text-[#29ABE2]" />
             </div>
-            <div className="text-white flex-1 text-center md:text-left">
+            <div className="flex-1 text-center md:text-left">
               <h3 className="text-xl md:text-2xl font-extrabold mb-1">Need Bulk Supply or a Manufacturing Partner?</h3>
-              <p className="text-blue-200 text-sm leading-relaxed">
+              <p className="text-slate-200 text-sm leading-relaxed">
                 We specialize in contract manufacturing, white-label pharma, and wholesale pharmaceutical supply across India. Send us your requirement — we respond within 24 hours.
               </p>
             </div>
             <a
               href="#contact-form"
-              className="bg-emerald-500 hover:bg-emerald-400 text-white px-7 py-3 rounded-xl font-bold text-sm transition-all shadow-md flex-shrink-0 whitespace-nowrap"
+              className="bg-[#ED1C24] hover:bg-[#C41219] text-white px-7 py-3 rounded-xl font-bold text-sm transition-all shadow-md flex-shrink-0 whitespace-nowrap"
             >
               Send an Inquiry
             </a>
@@ -198,11 +201,11 @@ export default function Contact() {
 
               <div className="space-y-5">
                 {[
-                  { icon: MapPin, title: "Registered Office", content: "Rajasthan, India\nCIN: U21003RJ2026PTC112321", color: "text-blue-600", bg: "bg-blue-50" },
-                  { icon: Phone, title: "Phone Support", content: "+91 63760 19655", isLink: true, href: "tel:+916376019655", color: "text-blue-600", bg: "bg-blue-50" },
-                  { icon: MessageCircle, title: "WhatsApp Business", content: "+91 63760 19655", isLink: true, href: "https://wa.me/916376019655?text=Hello%20MODI%20LIFESCIENCE", color: "text-emerald-600", bg: "bg-emerald-50" },
-                  { icon: Mail, title: "Email", content: "info@modilifescience.com", isLink: true, href: "mailto:info@modilifescience.com", color: "text-purple-600", bg: "bg-purple-50" },
-                  { icon: Clock, title: "Business Hours", content: "Mon – Sat: 9:00 AM – 6:00 PM IST\nResponse within 24–48 hours", color: "text-orange-600", bg: "bg-orange-50" },
+                  { icon: MapPin, title: "Registered Office", content: "Rajasthan, India\nCIN: U21003RJ2026PTC112321", color: "text-[#2E3092]", bg: "bg-[#EEF0FB]" },
+                  { icon: Phone, title: "Phone Support", content: "+91 63760 19655", isLink: true, href: "tel:+916376019655", color: "text-[#2E3092]", bg: "bg-[#EEF0FB]" },
+                  { icon: MessageCircle, title: "WhatsApp Business", content: "+91 63760 19655", isLink: true, href: "https://wa.me/916376019655?text=Hello%20MODI%20LIFESCIENCE", color: "text-[#39B54A]", bg: "bg-[#EDF8EE]" },
+                  { icon: Mail, title: "Email", content: "info@modilifescience.com", isLink: true, href: "mailto:info@modilifescience.com", color: "text-[#29ABE2]", bg: "bg-[#E8F6FC]" },
+                  { icon: Clock, title: "Business Hours", content: "Mon – Sat: 9:00 AM – 6:00 PM IST\nResponse within 24–48 hours", color: "text-[#ED1C24]", bg: "bg-[#FDF0F1]" },
                 ].map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -220,7 +223,7 @@ export default function Contact() {
                       <div>
                         <h4 className="font-bold text-slate-900 text-sm">{item.title}</h4>
                         {item.isLink ? (
-                          <a href={item.href} className="text-slate-600 text-sm hover:text-blue-600 transition-colors mt-0.5 block">
+                          <a href={item.href} className="text-slate-600 text-sm hover:text-[#2E3092] transition-colors mt-0.5 block">
                             {item.content}
                           </a>
                         ) : (
@@ -233,12 +236,12 @@ export default function Contact() {
               </div>
 
               {/* Social proof */}
-              <div className="bg-gradient-to-br from-blue-900 to-slate-900 text-white rounded-2xl p-6 shadow-md">
+              <div className="bg-gradient-to-br from-[#2E3092] to-[#1E2065] text-white rounded-2xl p-6 shadow-md">
                 <div className="flex items-center gap-2 mb-3">
-                  <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                  <ShieldCheck className="w-5 h-5 text-[#39B54A]" />
                   <span className="text-sm font-bold">ISO 9001:2015 & GMP Certified</span>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-slate-200 leading-relaxed">
                   All manufacturing, quality control, and compliance processes are certified under Indian and international standards.
                 </p>
               </div>
@@ -254,7 +257,7 @@ export default function Contact() {
                 className="bg-white rounded-3xl shadow-xl border border-slate-200 p-8"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#2E3092] text-white flex items-center justify-center">
                     <MessageSquare className="w-5 h-5" />
                   </div>
                   <div>
@@ -269,7 +272,7 @@ export default function Contact() {
                       <label className="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
                       <input
                         type="text" required value={name} onChange={e => setName(e.target.value)}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent outline-none transition-all"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-[#29ABE2] focus:bg-white focus:border-transparent outline-none transition-all"
                         placeholder="Your full name"
                       />
                     </div>
@@ -277,7 +280,7 @@ export default function Contact() {
                       <label className="block text-xs font-semibold text-slate-700 mb-1.5">Email Address *</label>
                       <input
                         type="email" required value={email} onChange={e => setEmail(e.target.value)}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent outline-none transition-all"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-[#29ABE2] focus:bg-white focus:border-transparent outline-none transition-all"
                         placeholder="email@company.com"
                       />
                     </div>
@@ -288,7 +291,7 @@ export default function Contact() {
                       <label className="block text-xs font-semibold text-slate-700 mb-1.5">Phone Number</label>
                       <input
                         type="tel" value={phone} onChange={e => setPhone(e.target.value)}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent outline-none transition-all"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-[#29ABE2] focus:bg-white focus:border-transparent outline-none transition-all"
                         placeholder="+91 XXXXX XXXXX"
                       />
                     </div>
@@ -296,7 +299,7 @@ export default function Contact() {
                       <label className="block text-xs font-semibold text-slate-700 mb-1.5">Inquiry Type *</label>
                       <select
                         value={inquiry} onChange={e => setInquiry(e.target.value)}
-                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent outline-none transition-all"
+                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-[#29ABE2] focus:bg-white focus:border-transparent outline-none transition-all"
                       >
                         <option>General Inquiry</option>
                         <option>Contract Manufacturing</option>
@@ -312,7 +315,7 @@ export default function Contact() {
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">Subject *</label>
                     <input
                       type="text" required value={subject} onChange={e => setSubject(e.target.value)}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent outline-none transition-all"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-[#29ABE2] focus:bg-white focus:border-transparent outline-none transition-all"
                       placeholder="Brief subject of your inquiry"
                     />
                   </div>
@@ -321,7 +324,7 @@ export default function Contact() {
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">Message *</label>
                     <textarea
                       required rows={4} value={message} onChange={e => setMessage(e.target.value)}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent outline-none transition-all resize-none"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-[#29ABE2] focus:bg-white focus:border-transparent outline-none transition-all resize-none"
                       placeholder="Describe your requirement in detail — product type, quantity, specifications, timelines..."
                     />
                   </div>
@@ -331,7 +334,7 @@ export default function Contact() {
                     whileTap={{ scale: 0.98 }}
                     type="submit"
                     disabled={submitting}
-                    className="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white rounded-xl font-bold text-sm shadow-lg shadow-blue-600/25 disabled:opacity-60 transition-all cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 bg-[#ED1C24] hover:bg-[#C41219] text-white rounded-xl font-bold text-sm shadow-lg shadow-[#ED1C24]/30 disabled:opacity-60 transition-all cursor-pointer"
                   >
                     {submitting ? (
                       <>
@@ -356,7 +359,7 @@ export default function Contact() {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-12">
-            <span className="text-xs font-bold text-blue-700 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#2E3092] uppercase tracking-widest bg-[#EEF0FB] px-3.5 py-1 rounded-full border border-[#2E3092]/20 mb-3 inline-block">
               Right Contact, Right Away
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">Contact by Department</h2>
@@ -374,14 +377,14 @@ export default function Contact() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="bg-slate-50 hover:bg-white rounded-2xl p-6 border border-slate-200 hover:border-blue-200 hover:shadow-lg transition-all group"
+                  className="bg-slate-50 hover:bg-white rounded-2xl p-6 border border-slate-200 hover:border-[#29ABE2] hover:shadow-lg transition-all group"
                 >
-                  <div className={`w-12 h-12 rounded-xl ${colorMap[dept.color]} border flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                    <Icon className="w-6 h-6" />
+                  <div className={`w-12 h-12 rounded-xl ${dept.bg} ${dept.border} border flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                    <Icon className={`w-6 h-6 ${dept.color}`} />
                   </div>
                   <h3 className="font-bold text-slate-900 text-sm mb-1.5">{dept.title}</h3>
                   <p className="text-xs text-slate-500 mb-4 leading-relaxed">{dept.desc}</p>
-                  <a href={`mailto:${dept.email}`} className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                  <a href={`mailto:${dept.email}`} className="text-xs font-semibold text-[#2E3092] hover:text-[#29ABE2] flex items-center gap-1">
                     <Mail className="w-3.5 h-3.5" /> {dept.email.split('@')[0]}@...
                   </a>
                 </motion.div>
@@ -402,7 +405,7 @@ export default function Contact() {
             title="MODI LIFESCIENCE Location — Rajasthan, India"
           />
           <div className="absolute top-4 left-4 bg-white rounded-xl shadow-lg px-4 py-3 flex items-center gap-2 text-sm font-bold text-slate-800">
-            <MapPin className="w-4 h-4 text-blue-600" />
+            <MapPin className="w-4 h-4 text-[#2E3092]" />
             Rajasthan, India
           </div>
         </div>
@@ -413,9 +416,9 @@ export default function Contact() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             {[
-              { icon: Clock, title: "24–48 Hour Response", desc: "All inquiries acknowledged within business hours", color: "bg-blue-100 text-blue-700" },
-              { icon: ShieldCheck, title: "NDA Protected", desc: "All formulation discussions covered under NDA", color: "bg-emerald-100 text-emerald-700" },
-              { icon: Globe, title: "Pan-India Coverage", desc: "Supply and business operations across India", color: "bg-purple-100 text-purple-700" },
+              { icon: Clock, title: "24–48 Hour Response", desc: "All inquiries acknowledged within business hours", color: "bg-[#EEF0FB] text-[#2E3092]" },
+              { icon: ShieldCheck, title: "NDA Protected", desc: "All formulation discussions covered under NDA", color: "bg-[#EDF8EE] text-[#39B54A]" },
+              { icon: Globe, title: "Pan-India Coverage", desc: "Supply and business operations across India", color: "bg-[#E8F6FC] text-[#29ABE2]" },
             ].map((item, i) => {
               const Icon = item.icon;
               return (
@@ -454,7 +457,7 @@ export default function Contact() {
                 >
                   <span className="font-semibold text-slate-900 text-sm pr-4">{faq.q}</span>
                   {openFaq === i
-                    ? <ChevronUp className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                    ? <ChevronUp className="w-5 h-5 text-[#2E3092] flex-shrink-0" />
                     : <ChevronDown className="w-5 h-5 text-slate-400 flex-shrink-0" />}
                 </button>
                 <AnimatePresence>
@@ -479,16 +482,16 @@ export default function Contact() {
       </section>
 
       {/* 7. CTA FINAL */}
-      <section className="py-20 bg-gradient-to-r from-blue-900 to-slate-900 text-white">
+      <section className="py-20 bg-gradient-to-r from-[#1E2065] to-[#0E1033] text-white">
         <div className="container mx-auto px-4 text-center max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4">
             Start a Conversation Today
           </h2>
-          <p className="text-blue-100 mb-8 text-base">
+          <p className="text-slate-200 mb-8 text-base">
             Ready to discuss your pharmaceutical manufacturing needs? Our team is standing by.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/services" className="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all text-sm">
+            <Link to="/services" className="px-8 py-3.5 bg-[#ED1C24] hover:bg-[#C41219] text-white font-bold rounded-xl shadow-lg shadow-[#ED1C24]/30 transition-all text-sm">
               Explore Our Services
             </Link>
             <Link to="/products" className="px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 backdrop-blur-md transition-all text-sm">

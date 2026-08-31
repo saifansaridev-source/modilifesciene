@@ -7,9 +7,6 @@ import {
   Eye, Building2, FlaskConical, Scale, Zap, ArrowRight, Phone
 } from 'lucide-react';
 
-// =========================================================================
-// LEADERSHIP CONFIGURATION — SWAP CONTENT & IMAGE HERE
-// =========================================================================
 const LEADERSHIP_PHOTO = "/images/leadership.jpg";
 const LEADERSHIP_TEAM = [
   {
@@ -53,36 +50,49 @@ const TIMELINE_MILESTONES = [
   }
 ];
 
+// Rotating strictly across brand palette
 const CORE_VALUES = [
   {
     icon: ShieldCheck,
     title: "Uncompromising Integrity",
-    desc: "Ethical pharmaceutical practices, honest labeling, and strict compliance with national & international standards."
+    desc: "Ethical pharmaceutical practices, honest labeling, and strict compliance with national & international standards.",
+    bg: "bg-[#EEF0FB]",
+    color: "text-[#2E3092]"
   },
   {
     icon: Sparkles,
     title: "Clinical Purity",
-    desc: "Every herbal extract and chemical intermediate is 100% tested for identity, potency, and heavy metal absence."
+    desc: "Every herbal extract and chemical intermediate is 100% tested for identity, potency, and heavy metal absence.",
+    bg: "bg-[#E8F6FC]",
+    color: "text-[#29ABE2]"
   },
   {
     icon: Microscope,
     title: "Modern Innovation",
-    desc: "Combining centuries-old botanical wisdom with contemporary nano-emulsion and sustained-release delivery systems."
+    desc: "Combining centuries-old botanical wisdom with contemporary nano-emulsion and sustained-release delivery systems.",
+    bg: "bg-[#EDF8EE]",
+    color: "text-[#39B54A]"
   },
   {
     icon: Target,
     title: "Patient-Centric Efficacy",
-    desc: "Formulations engineered for superior bioavailability, therapeutic speed, and zero compromise on safety."
+    desc: "Formulations engineered for superior bioavailability, therapeutic speed, and zero compromise on safety.",
+    bg: "bg-[#FDF0F1]",
+    color: "text-[#ED1C24]"
   },
   {
     icon: Leaf,
     title: "Sustainable Sourcing",
-    desc: "Eco-friendly botanical procurement supporting sustainable farming communities and biodiversity conservation."
+    desc: "Eco-friendly botanical procurement supporting sustainable farming communities and biodiversity conservation.",
+    bg: "bg-[#EDF8EE]",
+    color: "text-[#39B54A]"
   },
   {
     icon: Scale,
     title: "Affordable Healthcare",
-    desc: "Providing premium quality pharmaceutical and Ayurvedic treatments accessible to millions across India."
+    desc: "Providing premium quality pharmaceutical and Ayurvedic treatments accessible to millions across India.",
+    bg: "bg-[#EEF0FB]",
+    color: "text-[#2E3092]"
   }
 ];
 
@@ -91,31 +101,36 @@ const DEPARTMENTS = [
     title: "Research & Development (R&D)",
     desc: "Formulation chemistry, stability validation, and herbal extract standardization.",
     icon: Microscope,
-    color: "blue"
+    bg: "bg-[#EEF0FB]",
+    color: "text-[#2E3092]"
   },
   {
     title: "Production & Manufacturing",
     desc: "Automated solid, liquid, and sterile parenteral production lines adhering to GMP.",
     icon: Factory,
-    color: "emerald"
+    bg: "bg-[#EDF8EE]",
+    color: "text-[#39B54A]"
   },
   {
     title: "Quality Assurance & QC",
     desc: "HPLC, dissolution testing, microbiology, and in-process quality control.",
     icon: ShieldCheck,
-    color: "purple"
+    bg: "bg-[#E8F6FC]",
+    color: "text-[#29ABE2]"
   },
   {
     title: "Regulatory Affairs",
     desc: "Filing drug licenses, pharmacopoeial documentation, and regulatory dossiers.",
     icon: Scale,
-    color: "orange"
+    bg: "bg-[#FDF0F1]",
+    color: "text-[#ED1C24]"
   },
   {
     title: "Supply Chain & Distribution",
     desc: "Temperature-controlled warehousing, logistics, and pan-India dispatch network.",
     icon: Layers,
-    color: "blue"
+    bg: "bg-[#EEF0FB]",
+    color: "text-[#2E3092]"
   }
 ];
 
@@ -141,9 +156,8 @@ const INFRASTRUCTURE_HIGHLIGHTS = [
 export default function About() {
   return (
     <div className="bg-slate-50 overflow-x-hidden">
-      {/* 1. HERO — Two-column layout (Reference C style) */}
-      <section className="relative min-h-[100svh] md:min-h-[88vh] flex items-center overflow-hidden bg-blue-950">
-        {/* Background fill with gradient cover */}
+      {/* 1. HERO */}
+      <section className="relative min-h-[100svh] md:min-h-[88vh] flex items-center overflow-hidden bg-[#12133D]">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -155,11 +169,15 @@ export default function About() {
             alt="MODI LIFESCIENCE Team & Facility"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-950/88 to-blue-950/25" />
+          <div 
+            className="absolute inset-0"
+            style={{
+              background: 'linear-gradient(135deg, rgba(30,32,101,0.95) 0%, rgba(46,48,146,0.88) 50%, rgba(41,171,226,0.45) 100%)'
+            }}
+          />
         </motion.div>
 
-        {/* Ambient glow */}
-        <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none z-0" />
+        <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#29ABE2]/10 rounded-full blur-3xl pointer-events-none z-0" />
 
         <div className="container mx-auto px-4 md:px-8 z-10 relative max-w-7xl py-20 md:py-24">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
@@ -171,8 +189,8 @@ export default function About() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                  <Building2 className="w-3.5 h-3.5" /> CIN: U21003RJ2026PTC112321 · Rajasthan, India
+                <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-[#39B54A]/20 border border-[#39B54A]/40 text-[#52C762] text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
+                  <Building2 className="w-3.5 h-3.5 text-[#39B54A]" /> CIN: U21003RJ2026PTC112321 · Rajasthan, India
                 </span>
               </motion.div>
 
@@ -183,7 +201,7 @@ export default function About() {
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight"
               >
                 Driven by Purpose,{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-300">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29ABE2] to-[#39B54A]">
                   Guided by Purity
                 </span>
               </motion.h1>
@@ -192,7 +210,7 @@ export default function About() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.32 }}
-                className="text-base md:text-lg text-blue-100 leading-relaxed max-w-xl"
+                className="text-base md:text-lg text-slate-200 leading-relaxed max-w-xl"
               >
                 A pioneering pharmaceutical and Ayurvedic manufacturing enterprise dedicated to therapeutic purity, clinical excellence, and accessible natural healthcare across India.
               </motion.p>
@@ -205,7 +223,7 @@ export default function About() {
               >
                 <Link
                   to="/products"
-                  className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg shadow-emerald-600/30 text-sm"
+                  className="inline-flex items-center justify-center gap-2 bg-[#ED1C24] hover:bg-[#C41219] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg shadow-[#ED1C24]/30 text-sm"
                 >
                   View Our Products <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -232,7 +250,7 @@ export default function About() {
                     alt="MODI LIFESCIENCE Leadership & Team"
                     className="w-full h-full object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-blue-950/50 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#12133D]/60 via-transparent to-transparent" />
                 </div>
 
                 {/* Floating: 2026 Founded badge */}
@@ -241,7 +259,7 @@ export default function About() {
                   transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
                   className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md px-5 py-3 rounded-2xl border border-white shadow-xl text-slate-900"
                 >
-                  <div className="text-xl font-black text-blue-900">2026</div>
+                  <div className="text-xl font-black text-[#2E3092]">2026</div>
                   <div className="text-xs text-slate-600 font-semibold">Established in Rajasthan</div>
                 </motion.div>
               </motion.div>
@@ -265,8 +283,8 @@ export default function About() {
                         transition={{ duration: 3.8 + i * 0.5, repeat: Infinity, ease: 'easeInOut' }}
                         className="bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3 shadow-xl border border-slate-100 flex items-center gap-3 min-w-[210px]"
                       >
-                        <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">
-                          <CardIcon className="w-4.5 h-4.5" />
+                        <div className="w-9 h-9 rounded-xl bg-[#2E3092] text-white flex items-center justify-center flex-shrink-0">
+                          <CardIcon className="w-4.5 h-4.5 text-[#29ABE2]" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-slate-900 leading-tight">{card.label}</p>
@@ -293,7 +311,7 @@ export default function About() {
               transition={{ duration: 0.55 }}
               className="lg:w-1/2 space-y-5"
             >
-              <span className="text-xs font-bold text-green-700 uppercase tracking-widest bg-green-50 px-3.5 py-1 rounded-full border border-green-100 inline-block">
+              <span className="text-xs font-bold text-[#39B54A] uppercase tracking-widest bg-[#EDF8EE] px-3.5 py-1 rounded-full border border-[#39B54A]/30 inline-block">
                 Our Heritage & Vision
               </span>
               <h2 className="text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
@@ -307,11 +325,11 @@ export default function About() {
               </p>
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <div className="text-2xl font-black text-blue-900">ISO 9001:2015</div>
+                  <div className="text-2xl font-black text-[#2E3092]">ISO 9001:2015</div>
                   <div className="text-xs text-slate-500 font-medium mt-0.5">Certified Manufacturing</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <div className="text-2xl font-black text-emerald-700">100% Tested</div>
+                  <div className="text-2xl font-black text-[#39B54A]">100% Tested</div>
                   <div className="text-xs text-slate-500 font-medium mt-0.5">Batch Quality Assurance</div>
                 </div>
               </div>
@@ -336,7 +354,7 @@ export default function About() {
       <section className="py-20 bg-slate-50 border-y border-slate-200">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="text-center mb-14">
-            <span className="text-xs font-bold text-blue-700 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#2E3092] uppercase tracking-widest bg-[#EEF0FB] px-3.5 py-1 rounded-full border border-[#2E3092]/20 mb-3 inline-block">
               Corporate Journey
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
@@ -348,7 +366,7 @@ export default function About() {
           </div>
 
           <div className="relative">
-            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-600 via-emerald-500 to-blue-900 hidden sm:block" />
+            <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#2E3092] via-[#29ABE2] to-[#39B54A] hidden sm:block" />
             <div className="space-y-6">
               {TIMELINE_MILESTONES.map((item, i) => (
                 <motion.div
@@ -359,14 +377,14 @@ export default function About() {
                   transition={{ duration: 0.45, delay: i * 0.1 }}
                   className="flex gap-6 pl-0 sm:pl-20 relative"
                 >
-                  <div className="absolute left-0 top-3 w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-900 to-emerald-600 text-white flex flex-col items-center justify-center font-bold shadow-lg hidden sm:flex">
-                    <span className="text-xs text-emerald-200 uppercase font-semibold">{item.tag}</span>
+                  <div className="absolute left-0 top-3 w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#2E3092] to-[#29ABE2] text-white flex flex-col items-center justify-center font-bold shadow-lg hidden sm:flex">
+                    <span className="text-xs text-sky-200 uppercase font-semibold">{item.tag}</span>
                     <span className="text-sm font-extrabold">{item.year}</span>
                   </div>
-                  <div className="bg-white rounded-2xl p-6 flex-1 border border-slate-200 shadow-xs hover:border-blue-300 transition-all">
+                  <div className="bg-white rounded-2xl p-6 flex-1 border border-slate-200 shadow-xs hover:border-[#29ABE2] transition-all">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-extrabold text-slate-900 text-base">{item.title}</h3>
-                      <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
+                      <span className="text-xs font-bold text-[#39B54A] bg-[#EDF8EE] px-2.5 py-1 rounded-full border border-[#39B54A]/30">
                         {item.year}
                       </span>
                     </div>
@@ -383,7 +401,7 @@ export default function About() {
       <section className="py-20 bg-white relative overflow-hidden">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold text-blue-800 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#2E3092] uppercase tracking-widest bg-[#EEF0FB] px-3.5 py-1 rounded-full border border-[#2E3092]/20 mb-3 inline-block">
               Executive Governance
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -394,9 +412,9 @@ export default function About() {
             </p>
           </div>
 
-          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 rounded-3xl overflow-hidden text-white shadow-2xl relative border border-slate-800">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-gradient-to-br from-[#0E1033] via-[#1E2065] to-[#0E1033] rounded-3xl overflow-hidden text-white shadow-2xl relative border border-[#2E3092]/30">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-[#29ABE2]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#39B54A]/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="flex flex-col lg:flex-row relative z-10">
               {/* Leadership Portrait Photo */}
@@ -414,12 +432,11 @@ export default function About() {
                     className="w-full h-full object-cover object-top"
                     onError={(e: any) => { e.target.src = '/images/team.jpg'; }}
                   />
-                  {/* Dark gradient overlay at bottom on mobile */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-slate-900/40" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1033]/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0E1033]/40" />
                 </div>
               </motion.div>
 
-              {/* Leader Details — both leaders stacked */}
+              {/* Leader Details */}
               <motion.div
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -429,13 +446,13 @@ export default function About() {
               >
                 {LEADERSHIP_TEAM.map((leader, i) => (
                   <div key={i} className={i > 0 ? "pt-8 border-t border-white/10" : ""}>
-                    <span className="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/20 inline-block mb-2">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#39B54A] bg-[#39B54A]/10 px-3 py-1 rounded-full border border-[#39B54A]/20 inline-block mb-2">
                       {leader.designation}
                     </span>
                     <h3 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
                       {leader.name}
                     </h3>
-                    <p className="text-xs text-blue-200 font-medium mt-1 mb-3">
+                    <p className="text-xs text-[#29ABE2] font-medium mt-1 mb-3">
                       {leader.credentials}
                     </p>
                     <p className="text-slate-300 text-sm md:text-base leading-relaxed">
@@ -446,10 +463,10 @@ export default function About() {
 
                 <div className="pt-4 flex flex-wrap items-center gap-4 text-xs">
                   <span className="flex items-center gap-1.5 text-slate-300 font-medium">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" /> GMP Compliant Manufacturing
+                    <ShieldCheck className="w-4 h-4 text-[#39B54A]" /> GMP Compliant Manufacturing
                   </span>
                   <span className="flex items-center gap-1.5 text-slate-300 font-medium">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" /> Pan-India B2B Distribution
+                    <ShieldCheck className="w-4 h-4 text-[#39B54A]" /> Pan-India B2B Distribution
                   </span>
                 </div>
               </motion.div>
@@ -458,11 +475,11 @@ export default function About() {
         </div>
       </section>
 
-      {/* 5. CORE VALUES SECTION (ALL 6 CARDS 100% VISIBLE & ROBUST) */}
+      {/* 5. CORE VALUES SECTION */}
       <section className="py-20 bg-slate-50">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-14">
-            <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#39B54A] uppercase tracking-widest bg-[#EDF8EE] px-3.5 py-1 rounded-full border border-[#39B54A]/30 mb-3 inline-block">
               Guiding Principles
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
@@ -483,9 +500,9 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.45, delay: i * 0.07 }}
-                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-lg transition-all"
+                  className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:border-[#29ABE2] hover:shadow-lg transition-all"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-4">
+                  <div className={`w-12 h-12 rounded-xl ${val.bg} ${val.color} flex items-center justify-center mb-4`}>
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="font-extrabold text-slate-900 text-base mb-2">{val.title}</h3>
@@ -506,13 +523,13 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="bg-gradient-to-br from-blue-900 to-blue-950 text-white p-8 rounded-3xl shadow-xl space-y-4"
+              className="bg-gradient-to-br from-[#2E3092] to-[#1E2065] text-white p-8 rounded-3xl shadow-xl space-y-4"
             >
-              <div className="w-12 h-12 rounded-2xl bg-white/10 text-emerald-400 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#29ABE2] flex items-center justify-center">
                 <Target className="w-6 h-6" />
               </div>
               <h3 className="text-2xl font-extrabold">Our Mission</h3>
-              <p className="text-blue-100 text-sm leading-relaxed">
+              <p className="text-slate-200 text-sm leading-relaxed">
                 To provide safe, effective, and affordable natural healthcare solutions globally, while promoting the profound healing science of Ayurveda and Unani medicine through continuous innovation, modern manufacturing, and strict clinical standards.
               </p>
             </motion.div>
@@ -522,13 +539,13 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-gradient-to-br from-emerald-900 to-slate-950 text-white p-8 rounded-3xl shadow-xl space-y-4"
+              className="bg-gradient-to-br from-[#1E2065] to-[#0E1033] text-white p-8 rounded-3xl shadow-xl space-y-4"
             >
-              <div className="w-12 h-12 rounded-2xl bg-white/10 text-emerald-400 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#39B54A] flex items-center justify-center">
                 <Eye className="w-6 h-6" />
               </div>
               <h3 className="text-2xl font-extrabold">Our Vision</h3>
-              <p className="text-emerald-100 text-sm leading-relaxed">
+              <p className="text-slate-200 text-sm leading-relaxed">
                 To be the most trusted global leader in natural and proprietary pharmaceuticals, recognized worldwide for our uncompromising commitment to purity, sustainability, and the enhancement of human health.
               </p>
             </motion.div>
@@ -540,7 +557,7 @@ export default function About() {
       <section className="py-20 bg-slate-50">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-14">
-            <span className="text-xs font-bold text-blue-700 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#2E3092] uppercase tracking-widest bg-[#EEF0FB] px-3.5 py-1 rounded-full border border-[#2E3092]/20 mb-3 inline-block">
               State-of-the-Art Plant
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
@@ -561,7 +578,7 @@ export default function About() {
                 transition={{ duration: 0.4, delay: i * 0.08 }}
                 className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs"
               >
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3 font-extrabold text-sm">
+                <div className="w-10 h-10 rounded-xl bg-[#EEF0FB] text-[#2E3092] flex items-center justify-center mb-3 font-extrabold text-sm">
                   0{i + 1}
                 </div>
                 <h4 className="font-bold text-slate-900 text-sm mb-1.5">{inf.title}</h4>
@@ -588,7 +605,7 @@ export default function About() {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="text-center mb-14">
-            <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#39B54A] uppercase tracking-widest bg-[#EDF8EE] px-3.5 py-1 rounded-full border border-[#39B54A]/30 mb-3 inline-block">
               Zero-Tolerance Quality
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
@@ -611,7 +628,7 @@ export default function About() {
                 transition={{ duration: 0.35, delay: i * 0.08 }}
                 className="p-5 rounded-2xl bg-slate-50 border border-slate-200"
               >
-                <span className="text-xs font-extrabold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100 mb-3 inline-block">
+                <span className="text-xs font-extrabold text-[#2E3092] bg-[#EEF0FB] px-2.5 py-1 rounded-full border border-[#2E3092]/20 mb-3 inline-block">
                   {st.stage}
                 </span>
                 <h4 className="font-bold text-slate-900 text-sm mb-1.5">{st.title}</h4>
@@ -626,7 +643,7 @@ export default function About() {
       <section className="py-20 bg-slate-50 border-t border-slate-200">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-14">
-            <span className="text-xs font-bold text-purple-700 uppercase tracking-widest bg-purple-50 px-3.5 py-1 rounded-full border border-purple-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#2E3092] uppercase tracking-widest bg-[#EEF0FB] px-3.5 py-1 rounded-full border border-[#2E3092]/20 mb-3 inline-block">
               Organizational Divisions
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
@@ -647,7 +664,7 @@ export default function About() {
                   className="bg-white rounded-2xl p-5 border border-slate-200 text-center flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto mb-3">
+                    <div className={`w-12 h-12 rounded-2xl ${d.bg} ${d.color} flex items-center justify-center mx-auto mb-3`}>
                       <Icon className="w-6 h-6" />
                     </div>
                     <h4 className="font-bold text-slate-900 text-sm mb-1">{d.title}</h4>
@@ -661,16 +678,16 @@ export default function About() {
       </section>
 
       {/* 10. CTA SECTION */}
-      <section className="py-20 bg-gradient-to-r from-blue-900 to-slate-900 text-white text-center">
+      <section className="py-20 bg-gradient-to-r from-[#1E2065] to-[#0E1033] text-white text-center">
         <div className="container mx-auto px-4 max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4">
             Why Partner With MODI LIFESCIENCE?
           </h2>
-          <p className="text-blue-100 mb-8 text-base">
+          <p className="text-slate-200 mb-8 text-base">
             From formulation R&D to pan-India bulk supply — partner with a manufacturer committed to clinical excellence, regulatory transparency, and punctual delivery.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/contact" className="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all text-sm">
+            <Link to="/contact" className="px-8 py-3.5 bg-[#ED1C24] hover:bg-[#C41219] text-white font-bold rounded-xl shadow-lg shadow-[#ED1C24]/30 transition-all text-sm">
               Schedule a Discussion
             </Link>
             <Link to="/services" className="px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl border border-white/20 backdrop-blur-md transition-all text-sm">

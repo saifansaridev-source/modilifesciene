@@ -321,7 +321,7 @@ export default function AdminProducts() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-blue-600 text-white shadow-md shadow-blue-500/20">
+            <div className="p-2 rounded-xl bg-[#2E3092] text-white shadow-md shadow-[#2E3092]/20">
               <Package className="w-6 h-6" />
             </div>
             <div>
@@ -338,10 +338,10 @@ export default function AdminProducts() {
             disabled={loading}
             className="flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors shadow-sm cursor-pointer"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-blue-600' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#2E3092]' : ''}`} />
             Refresh
           </button>
-          <div className="px-3.5 py-2 text-xs font-semibold bg-blue-50 text-blue-800 rounded-lg border border-blue-100 flex items-center gap-1.5">
+          <div className="px-3.5 py-2 text-xs font-semibold bg-[#EEF0FB] text-[#2E3092] rounded-lg border border-[#2E3092]/15 flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5" />
             <span>{products.length} Products Live</span>
           </div>
@@ -354,9 +354,9 @@ export default function AdminProducts() {
         animate={{ opacity: 1, y: 0 }}
         className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden"
       >
-        <div className="px-6 py-4 bg-gradient-to-r from-slate-900 to-blue-950 text-white flex items-center justify-between">
+        <div className="px-6 py-4 bg-gradient-to-r from-[#0E1033] to-[#1E2065] text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-400" />
+            <Sparkles className="w-4 h-4 text-[#39B54A]" />
             <h2 className="font-semibold text-base">Add New Product to Live Catalogue</h2>
           </div>
           <span className="text-xs text-slate-300 font-mono">Cloudinary + Atlas Sync</span>
@@ -375,10 +375,10 @@ export default function AdminProducts() {
                 {...getRootProps()}
                 className={`flex-1 min-h-[260px] border-2 border-dashed rounded-2xl flex flex-col items-center justify-center p-6 text-center transition-all cursor-pointer relative overflow-hidden group ${
                   isDragActive
-                    ? 'border-emerald-500 bg-emerald-50/50 scale-[0.99] shadow-inner'
+                    ? 'border-[#39B54A] bg-[#EDF8EE]/50 scale-[0.99] shadow-inner'
                     : imagePreview
-                    ? 'border-blue-300 bg-slate-50'
-                    : 'border-slate-300 hover:border-blue-500 hover:bg-blue-50/30'
+                    ? 'border-[#29ABE2] bg-slate-50'
+                    : 'border-slate-300 hover:border-[#2E3092] hover:bg-[#EEF0FB]/30'
                 }`}
               >
                 <input {...getInputProps()} />
@@ -397,7 +397,7 @@ export default function AdminProducts() {
                   </div>
                 ) : (
                   <div className="flex flex-col items-center justify-center space-y-3">
-                    <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-14 rounded-2xl bg-[#EEF0FB] text-[#2E3092] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <UploadCloud className="w-7 h-7" />
                     </div>
                     <div>
@@ -437,7 +437,7 @@ export default function AdminProducts() {
                     if (formErrors.name) setFormErrors(prev => ({ ...prev, name: '' }));
                   }}
                   placeholder="e.g., Modfer, Dipzox SP, UT-MOD"
-                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all ${
+                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:bg-white transition-all ${
                     formErrors.name ? 'border-red-400 ring-1 ring-red-300' : 'border-slate-300'
                   }`}
                 />
@@ -459,7 +459,7 @@ export default function AdminProducts() {
                     if (formErrors.composition) setFormErrors(prev => ({ ...prev, composition: '' }));
                   }}
                   placeholder="e.g., Ferrous Ascorbate & Folic Acid Suspension IP"
-                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all ${
+                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:bg-white transition-all ${
                     formErrors.composition ? 'border-red-400 ring-1 ring-red-300' : 'border-slate-300'
                   }`}
                 />
@@ -476,7 +476,7 @@ export default function AdminProducts() {
                 <select
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:bg-white transition-all"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -499,7 +499,7 @@ export default function AdminProducts() {
                     if (formErrors.packSize) setFormErrors(prev => ({ ...prev, packSize: '' }));
                   }}
                   placeholder="e.g., 200ml, 10x10 Tablets"
-                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all ${
+                  className={`w-full px-3.5 py-2.5 bg-slate-50 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:bg-white transition-all ${
                     formErrors.packSize ? 'border-red-400 ring-1 ring-red-300' : 'border-slate-300'
                   }`}
                 />
@@ -518,7 +518,7 @@ export default function AdminProducts() {
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
                   placeholder="Key therapeutic benefits, indications, dosage guidance..."
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all resize-none"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:bg-white transition-all resize-none"
                 />
               </div>
 
@@ -529,7 +529,7 @@ export default function AdminProducts() {
                   id="formFeatured"
                   checked={formFeatured}
                   onChange={(e) => setFormFeatured(e.target.checked)}
-                  className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
+                  className="w-4 h-4 text-[#2E3092] rounded border-slate-300 focus:ring-[#2E3092]"
                 />
                 <label htmlFor="formFeatured" className="text-xs font-medium text-slate-700 cursor-pointer">
                   Feature in Home / Highlights
@@ -570,7 +570,7 @@ export default function AdminProducts() {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={submitting}
-              className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white rounded-xl text-sm font-semibold shadow-md shadow-blue-600/20 disabled:opacity-50 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-[#2E3092] to-[#29ABE2] hover:from-[#1F2066] hover:to-[#1988B8] text-white rounded-xl text-sm font-semibold shadow-md shadow-[#2E3092]/20 disabled:opacity-50 transition-all cursor-pointer"
             >
               {submitting ? (
                 <>
@@ -598,7 +598,7 @@ export default function AdminProducts() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, composition..."
-            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:bg-white transition-all"
           />
         </div>
 
@@ -608,7 +608,7 @@ export default function AdminProducts() {
             onClick={() => setSelectedCategory('All')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
               selectedCategory === 'All'
-                ? 'bg-blue-600 text-white shadow-sm'
+                ? 'bg-[#2E3092] text-white shadow-sm'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -622,7 +622,7 @@ export default function AdminProducts() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-blue-600 text-white shadow-sm'
+                    ? 'bg-[#2E3092] text-white shadow-sm'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -648,7 +648,7 @@ export default function AdminProducts() {
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
-            <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3">
+            <div className="w-16 h-16 rounded-full bg-[#EEF0FB] text-[#2E3092] flex items-center justify-center mx-auto mb-3">
               <Package className="w-8 h-8" />
             </div>
             <h3 className="text-lg font-bold text-slate-800 mb-1">No products found</h3>
@@ -660,7 +660,7 @@ export default function AdminProducts() {
             {(search || selectedCategory !== 'All') && (
               <button
                 onClick={() => { setSearch(''); setSelectedCategory('All'); }}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700"
+                className="text-xs font-semibold text-[#2E3092] hover:text-[#29ABE2]"
               >
                 Clear all filters
               </button>
@@ -682,7 +682,7 @@ export default function AdminProducts() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.85 }}
                     transition={{ duration: 0.2 }}
-                    className="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden group"
+                    className="bg-white rounded-2xl border border-slate-200 hover:border-[#29ABE2] hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden group"
                   >
                     {/* Image Container */}
                     <div className="relative h-48 bg-gradient-to-b from-slate-50 to-slate-100 flex items-center justify-center p-4 overflow-hidden">
@@ -694,11 +694,11 @@ export default function AdminProducts() {
                           e.target.src = '/images/products.jpg';
                         }}
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 backdrop-blur-md text-blue-900 shadow-sm border border-slate-100">
+                      <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/90 backdrop-blur-md text-[#2E3092] shadow-sm border border-slate-100">
                         {prod.category}
                       </span>
                       {prod.isFeatured && (
-                        <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white shadow-sm flex items-center gap-1">
+                        <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#39B54A] text-white shadow-sm flex items-center gap-1">
                           ★ Featured
                         </span>
                       )}
@@ -728,7 +728,7 @@ export default function AdminProducts() {
                               setEditingProduct(prod);
                               setEditImagePreview(prod.imageUrl);
                             }}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#2E3092] hover:bg-[#EEF0FB] transition-colors cursor-pointer"
                             title="Edit Product"
                           >
                             <Edit3 className="w-4 h-4" />
@@ -761,9 +761,9 @@ export default function AdminProducts() {
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               className="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200"
             >
-              <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <div className="px-6 py-4 bg-[#0E1033] text-white flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Edit3 className="w-4 h-4 text-blue-400" />
+                  <Edit3 className="w-4 h-4 text-[#29ABE2]" />
                   <h3 className="font-bold text-sm">Edit Product: {editingProduct.name}</h3>
                 </div>
                 <button
@@ -785,7 +785,7 @@ export default function AdminProducts() {
                     <div
                       {...getEditRootProps()}
                       className={`h-36 border-2 border-dashed rounded-xl flex items-center justify-center p-2 text-center cursor-pointer transition-all ${
-                        isEditDragActive ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300 hover:bg-slate-50'
+                        isEditDragActive ? 'border-[#39B54A] bg-[#EDF8EE]' : 'border-slate-300 hover:bg-slate-50'
                       }`}
                     >
                       <input {...getEditInputProps()} />
@@ -810,7 +810,7 @@ export default function AdminProducts() {
                       value={editingProduct.name}
                       onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
                       required
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#29ABE2] outline-none"
                     />
                   </div>
 
@@ -819,7 +819,7 @@ export default function AdminProducts() {
                     <select
                       value={editingProduct.category}
                       onChange={(e) => setEditingProduct({ ...editingProduct, category: e.target.value })}
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#29ABE2] outline-none"
                     >
                       {CATEGORIES.map(cat => (
                         <option key={cat} value={cat}>{cat}</option>
@@ -834,7 +834,7 @@ export default function AdminProducts() {
                       value={editingProduct.composition}
                       onChange={(e) => setEditingProduct({ ...editingProduct, composition: e.target.value })}
                       required
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#29ABE2] outline-none"
                     />
                   </div>
 
@@ -845,7 +845,7 @@ export default function AdminProducts() {
                       value={editingProduct.packSize}
                       onChange={(e) => setEditingProduct({ ...editingProduct, packSize: e.target.value })}
                       required
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#29ABE2] outline-none"
                     />
                   </div>
 
@@ -855,7 +855,7 @@ export default function AdminProducts() {
                       type="number"
                       value={editingProduct.sortOrder ?? 0}
                       onChange={(e) => setEditingProduct({ ...editingProduct, sortOrder: Number(e.target.value) })}
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#29ABE2] outline-none"
                     />
                   </div>
 
@@ -865,7 +865,7 @@ export default function AdminProducts() {
                       rows={3}
                       value={editingProduct.description || ''}
                       onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#29ABE2] outline-none resize-none"
                     />
                   </div>
 
@@ -875,7 +875,7 @@ export default function AdminProducts() {
                       id="editFeatured"
                       checked={Boolean(editingProduct.isFeatured)}
                       onChange={(e) => setEditingProduct({ ...editingProduct, isFeatured: e.target.checked })}
-                      className="w-4 h-4 text-blue-600 rounded"
+                      className="w-4 h-4 text-[#2E3092] rounded"
                     />
                     <label htmlFor="editFeatured" className="text-xs font-medium text-slate-700 cursor-pointer">
                       Feature product in highlights
@@ -894,7 +894,7 @@ export default function AdminProducts() {
                   <button
                     type="submit"
                     disabled={savingEdit}
-                    className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold disabled:opacity-50 flex items-center gap-1.5 shadow-md shadow-blue-600/20"
+                    className="px-5 py-2 bg-[#2E3092] hover:bg-[#1F2066] text-white rounded-lg text-xs font-semibold disabled:opacity-50 flex items-center gap-1.5 shadow-md shadow-[#2E3092]/20"
                   >
                     {savingEdit ? 'Saving...' : 'Save Changes'}
                   </button>

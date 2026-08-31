@@ -38,10 +38,10 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#0E1033] via-[#1E2065] to-[#0E1033] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Background ambient lighting effects */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#29ABE2]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#39B54A]/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Container */}
       <motion.div
@@ -52,13 +52,18 @@ export default function Login() {
       >
         {/* Brand Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-emerald-500 shadow-xl shadow-blue-500/25 mb-4 border border-white/20">
-            <span className="text-white font-extrabold text-2xl tracking-wider">M</span>
+          <div className="inline-block bg-white p-3 rounded-2xl shadow-xl shadow-[#2E3092]/30 mb-4 border border-white/20">
+            <img 
+              src="/images/logo.png" 
+              alt="MODI LIFESCIENCE" 
+              className="h-12 w-auto object-contain"
+              onError={(e: any) => { e.target.src = '/images/logo.svg'; }}
+            />
           </div>
           <h2 className="text-3xl font-extrabold text-white tracking-tight">
-            Sign in to <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">PharmaAdmin</span>
+            Sign in to <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29ABE2] to-[#39B54A]">PharmaAdmin</span>
           </h2>
-          <p className="mt-2 text-sm text-slate-400 font-medium">
+          <p className="mt-2 text-sm text-slate-300 font-medium">
             MODI LIFESCIENCE PRIVATE LIMITED
           </p>
         </div>
@@ -66,7 +71,7 @@ export default function Login() {
         {/* Card */}
         <div className="bg-white/[0.08] backdrop-blur-xl border border-white/[0.15] shadow-2xl rounded-2xl p-6 sm:p-8 text-white">
           <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/10 text-xs font-semibold uppercase tracking-wider text-slate-300">
-            <span className="flex items-center gap-1.5 text-emerald-400">
+            <span className="flex items-center gap-1.5 text-[#39B54A]">
               <ShieldCheck className="w-4 h-4" /> Secure Admin Portal
             </span>
             <span className="text-slate-400">v2.0</span>
@@ -84,9 +89,9 @@ export default function Login() {
                 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3 }}
-                className="mb-5 bg-red-500/15 border border-red-500/30 text-red-200 px-4 py-3 rounded-xl text-sm flex items-start gap-2.5"
+                className="mb-5 bg-[#ED1C24]/15 border border-[#ED1C24]/30 text-red-200 px-4 py-3 rounded-xl text-sm flex items-start gap-2.5"
               >
-                <div className="w-2 h-2 rounded-full bg-red-400 mt-1.5 flex-shrink-0" />
+                <div className="w-2 h-2 rounded-full bg-[#ED1C24] mt-1.5 flex-shrink-0" />
                 <span>{error}</span>
               </motion.div>
             )}
@@ -106,7 +111,7 @@ export default function Login() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full pl-11 pr-4 py-3 bg-white/[0.06] border border-white/[0.12] rounded-xl text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all shadow-inner"
+                  className="block w-full pl-11 pr-4 py-3 bg-white/[0.06] border border-white/[0.12] rounded-xl text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:border-transparent transition-all shadow-inner"
                   placeholder="admin@modilifescience.com"
                   autoComplete="email"
                 />
@@ -126,7 +131,7 @@ export default function Login() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full pl-11 pr-11 py-3 bg-white/[0.06] border border-white/[0.12] rounded-xl text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all shadow-inner"
+                  className="block w-full pl-11 pr-11 py-3 bg-white/[0.06] border border-white/[0.12] rounded-xl text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:border-transparent transition-all shadow-inner"
                   placeholder="••••••••"
                   autoComplete="current-password"
                 />
@@ -147,7 +152,7 @@ export default function Login() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 text-blue-600 bg-white/10 border-white/20 rounded focus:ring-blue-500 focus:ring-offset-0 mr-2"
+                  className="w-4 h-4 text-[#2E3092] bg-white/10 border-white/20 rounded focus:ring-[#29ABE2] focus:ring-offset-0 mr-2"
                 />
                 Remember this device
               </label>
@@ -162,7 +167,7 @@ export default function Login() {
               whileTap={{ scale: 0.98 }}
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 shadow-lg shadow-blue-600/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 transition-all cursor-pointer mt-2"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#2E3092] to-[#1F2066] hover:from-[#3D40B0] hover:to-[#2E3092] shadow-lg shadow-[#2E3092]/40 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#29ABE2] disabled:opacity-50 transition-all cursor-pointer mt-2"
             >
               {loading ? (
                 <>
@@ -179,8 +184,8 @@ export default function Login() {
           </form>
 
           <div className="mt-6 pt-5 border-t border-white/10 text-center">
-            <p className="text-xs text-slate-400 flex items-center justify-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" /> Authorized personnel of MODI LIFESCIENCE PVT LTD
+            <p className="text-xs text-slate-300 flex items-center justify-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#39B54A]" /> Authorized personnel of MODI LIFESCIENCE PVT LTD
             </p>
           </div>
         </div>

@@ -28,16 +28,16 @@ const TRUST_BADGES = [
   { icon: HeartHandshake, label: "Dedicated Quality Team" },
 ];
 
+// Color assignments rotating strictly through brand palette: navy, skyblue, green, red
 const WHY_US = [
-  { icon: Shield, title: "Quality Assurance", desc: "GMP & ISO 9001:2015 certified manufacturing with triple-stage quality control.", color: "blue" },
-  { icon: Globe, title: "Pan-India Distribution", desc: "Nationwide logistics network covering all major pharmaceutical markets.", color: "emerald" },
-  { icon: Microscope, title: "Expert R&D Team", desc: "Qualified pharmacists and researchers driving innovation in formulation.", color: "purple" },
-  { icon: HeartHandshake, title: "Ethical Manufacturing", desc: "No shortcuts — authentic ingredient sourcing and honest labelling at every step.", color: "orange" },
-  { icon: Zap, title: "Regulatory Compliance", desc: "Full compliance with CDSCO, IP standards, and state drug authority norms.", color: "blue" },
-  { icon: Users, title: "Client-First Support", desc: "Dedicated account management for contract partners and institutional buyers.", color: "emerald" },
+  { icon: Shield, title: "Quality Assurance", desc: "GMP & ISO 9001:2015 certified manufacturing with triple-stage quality control.", colorBg: "bg-[#EEF0FB]", colorText: "text-[#2E3092]" },
+  { icon: Globe, title: "Pan-India Distribution", desc: "Nationwide logistics network covering all major pharmaceutical markets.", colorBg: "bg-[#E8F6FC]", colorText: "text-[#29ABE2]" },
+  { icon: Microscope, title: "Expert R&D Team", desc: "Qualified pharmacists and researchers driving innovation in formulation.", colorBg: "bg-[#EDF8EE]", colorText: "text-[#39B54A]" },
+  { icon: HeartHandshake, title: "Ethical Manufacturing", desc: "No shortcuts — authentic ingredient sourcing and honest labelling at every step.", colorBg: "bg-[#FDF0F1]", colorText: "text-[#ED1C24]" },
+  { icon: Zap, title: "Regulatory Compliance", desc: "Full compliance with CDSCO, IP standards, and state drug authority norms.", colorBg: "bg-[#EEF0FB]", colorText: "text-[#2E3092]" },
+  { icon: Users, title: "Client-First Support", desc: "Dedicated account management for contract partners and institutional buyers.", colorBg: "bg-[#EDF8EE]", colorText: "text-[#39B54A]" },
 ];
 
-// Reference C + A style: alternating solid-navy and white-outline tiles
 const CATEGORIES = [
   { name: "Tablets", desc: "Solid oral dosage forms", icon: Pill, solid: true },
   { name: "Syrups & Suspensions", desc: "Liquid paediatric & adult doses", icon: FlaskConical, solid: false },
@@ -84,9 +84,9 @@ function StatCounter({ value, suffix, label }: { value: number; suffix: string; 
       }}
     >
       <p className="text-4xl md:text-5xl font-black text-white leading-none mb-1">
-        <span>{hasAnimated ? count : value}</span>{suffix}
+        <span>{hasAnimated ? count : value}</span><span className="text-[#29ABE2]">{suffix}</span>
       </p>
-      <p className="text-sm text-blue-200 font-medium">{label}</p>
+      <p className="text-sm text-slate-300 font-medium">{label}</p>
     </motion.div>
   );
 }
@@ -96,7 +96,7 @@ export default function Home() {
     <div className="bg-slate-50 overflow-x-hidden">
 
       {/* ═══ 1. HERO ═══ */}
-      <section className="relative min-h-[100svh] md:min-h-[92vh] flex items-center overflow-hidden bg-blue-950">
+      <section className="relative min-h-[100svh] md:min-h-[92vh] flex items-center overflow-hidden bg-[#12133D]">
         {/* Background image — left side gradient cover */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -109,15 +109,20 @@ export default function Home() {
             alt="MODI LIFESCIENCE Pharmaceutical Manufacturing"
             className="w-full h-full object-cover object-center"
           />
-          {/* Gradient: strong navy on left fading to transparent on right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-950/90 to-blue-950/30" />
+          {/* Brand Navy -> Sky Blue Diagonal Overlay */}
+          <div 
+            className="absolute inset-0"
+            style={{
+              background: 'linear-gradient(135deg, rgba(30,32,101,0.95) 0%, rgba(46,48,146,0.88) 50%, rgba(41,171,226,0.45) 100%)'
+            }}
+          />
         </motion.div>
 
         {/* Ambient floating blobs */}
         <motion.div
           animate={{ x: [0, 18, 0], y: [0, -20, 0] }}
           transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/3 right-1/4 w-80 h-80 bg-emerald-400/8 rounded-full blur-3xl pointer-events-none z-0"
+          className="absolute top-1/3 right-1/4 w-80 h-80 bg-[#29ABE2]/10 rounded-full blur-3xl pointer-events-none z-0"
         />
 
         <div className="container mx-auto px-4 md:px-8 z-10 relative max-w-7xl py-20 md:py-0">
@@ -131,8 +136,8 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
-                <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                  <Leaf className="w-3.5 h-3.5" /> Ancient Wisdom, Modern Science
+                <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-[#39B54A]/20 border border-[#39B54A]/40 text-[#52C762] text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
+                  <Leaf className="w-3.5 h-3.5 text-[#39B54A]" /> Ancient Wisdom, Modern Science
                 </span>
               </motion.div>
 
@@ -143,11 +148,11 @@ export default function Home() {
                 transition={{ duration: 0.65, delay: 0.2 }}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight"
               >
-                Premium Ayurvedic<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-300">
-                  & Unani
+                Traditional Medicine<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29ABE2] to-[#39B54A]">
+                  Modern
                 </span>{' '}
-                Pharmaceuticals
+                Precision.
               </motion.h1>
 
               {/* Subtext */}
@@ -155,9 +160,9 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.32 }}
-                className="text-base md:text-lg text-blue-100 leading-relaxed max-w-xl"
+                className="text-base md:text-lg text-slate-200 leading-relaxed max-w-xl"
               >
-                MODI LIFESCIENCE PRIVATE LIMITED — a GMP-certified manufacturer of authentic Ayurvedic, Unani, and pharmaceutical formulations. Trusted by distributors and healthcare providers across India.
+                MODI LIFESCIENCE PRIVATE LIMITED is a GMP-certified manufacturer of authentic Ayurvedic, Unani, and pharmaceutical formulations. Trusted by distributors and healthcare providers across India.
               </motion.p>
 
               {/* CTA Buttons */}
@@ -169,7 +174,7 @@ export default function Home() {
               >
                 <Link
                   to="/products"
-                  className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg shadow-emerald-600/30 text-sm"
+                  className="inline-flex items-center justify-center gap-2 bg-[#ED1C24] hover:bg-[#C41219] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg shadow-[#ED1C24]/30 text-sm"
                 >
                   Browse Our Products <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -181,7 +186,7 @@ export default function Home() {
                 </Link>
               </motion.div>
 
-              {/* Trust badge row — wrap nicely on mobile */}
+              {/* Trust badge row */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -195,7 +200,7 @@ export default function Home() {
                       key={i}
                       className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm"
                     >
-                      <Icon className="w-3 h-3 text-emerald-400 flex-shrink-0" />
+                      <Icon className="w-3 h-3 text-[#29ABE2] flex-shrink-0" />
                       <span className="text-[11px] sm:text-xs font-semibold text-white/90">{badge.label}</span>
                     </div>
                   );
@@ -203,7 +208,7 @@ export default function Home() {
               </motion.div>
             </div>
 
-            {/* ── RIGHT COLUMN: Image + floating stat cards (Reference B) ── */}
+            {/* ── RIGHT COLUMN: Image + floating stat cards ── */}
             <div className="relative hidden lg:flex items-center justify-center">
               {/* Manufacturing photo frame */}
               <motion.div
@@ -218,7 +223,7 @@ export default function Home() {
                     alt="GMP Pharmaceutical Manufacturing Facility"
                     className="w-full h-full object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-blue-950/60 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#12133D]/70 via-transparent to-transparent" />
                 </div>
 
                 {/* Floating "2026 Founded" badge at bottom-left */}
@@ -227,12 +232,12 @@ export default function Home() {
                   transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
                   className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md px-5 py-3 rounded-2xl border border-white shadow-xl text-slate-900"
                 >
-                  <div className="text-2xl font-black text-blue-900">2026</div>
+                  <div className="text-2xl font-black text-[#2E3092]">2026</div>
                   <div className="text-xs text-slate-600 font-semibold">Established in Rajasthan</div>
                 </motion.div>
               </motion.div>
 
-              {/* Floating stat/trust cards — stacked on right edge (Reference B) */}
+              {/* Floating stat/trust cards */}
               <div className="absolute -right-4 top-1/2 -translate-y-1/2 flex flex-col gap-4">
                 {HERO_TRUST_CARDS.map((card, i) => {
                   const Icon = card.icon;
@@ -248,8 +253,8 @@ export default function Home() {
                         transition={{ duration: 3.5 + i * 0.5, repeat: Infinity, ease: 'easeInOut' }}
                         className="bg-white/95 backdrop-blur-md rounded-2xl px-4 py-3 shadow-xl border border-slate-100 flex items-center gap-3 min-w-[200px]"
                       >
-                        <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0">
-                          <Icon className="w-4.5 h-4.5" />
+                        <div className="w-9 h-9 rounded-xl bg-[#2E3092] text-white flex items-center justify-center flex-shrink-0">
+                          <Icon className="w-4.5 h-4.5 text-[#29ABE2]" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-slate-900 leading-tight">{card.label}</p>
@@ -266,7 +271,7 @@ export default function Home() {
       </section>
 
       {/* ═══ 2. STATS BAR ═══ */}
-      <section className="py-10 md:py-14 bg-gradient-to-r from-blue-900 to-blue-950 relative overflow-hidden">
+      <section className="py-10 md:py-14 bg-gradient-to-r from-[#2E3092] via-[#24267A] to-[#1E2065] relative overflow-hidden text-white">
         <div className="absolute inset-0 opacity-5 pointer-events-none">
           <img src="/images/lab.jpg" alt="" className="w-full h-full object-cover" />
         </div>
@@ -283,7 +288,7 @@ export default function Home() {
       <section className="py-14 md:py-20 bg-white">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-14">
-            <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#39B54A] uppercase tracking-widest bg-[#EDF8EE] px-3.5 py-1 rounded-full border border-[#39B54A]/30 mb-3 inline-block">
               Our Product Range
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
@@ -294,7 +299,7 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Icon-tile grid — 2 cols on mobile, 3 on sm, 4 on lg */}
+          {/* Icon-tile grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 mb-8">
             {CATEGORIES.map((cat, i) => {
               const Icon = cat.icon;
@@ -311,22 +316,22 @@ export default function Home() {
                     to="/products"
                     className={`flex flex-col items-center justify-center gap-2 md:gap-3 p-4 md:p-6 rounded-2xl border-2 text-center cursor-pointer transition-all shadow-sm hover:shadow-xl group ${
                       cat.solid
-                        ? 'bg-blue-900 border-blue-900 text-white hover:bg-blue-800 hover:border-blue-800'
-                        : 'bg-white border-blue-200 text-blue-900 hover:border-blue-500'
+                        ? 'bg-[#2E3092] border-[#2E3092] text-white hover:bg-[#1F2066] hover:border-[#1F2066]'
+                        : 'bg-white border-slate-200 text-[#2E3092] hover:border-[#29ABE2]'
                     }`}
                   >
                     <div className={`w-10 h-10 md:w-14 md:h-14 rounded-xl flex items-center justify-center transition-colors ${
                       cat.solid
                         ? 'bg-white/15 group-hover:bg-white/25'
-                        : 'bg-blue-50 group-hover:bg-blue-100'
+                        : 'bg-[#EEF0FB] group-hover:bg-[#E8F6FC]'
                     }`}>
-                      <Icon className={`w-5 h-5 md:w-7 md:h-7 ${cat.solid ? 'text-emerald-300' : 'text-blue-700'}`} />
+                      <Icon className={`w-5 h-5 md:w-7 md:h-7 ${cat.solid ? 'text-[#29ABE2]' : 'text-[#2E3092]'}`} />
                     </div>
                     <div>
                       <p className={`font-bold text-xs md:text-sm leading-tight ${cat.solid ? 'text-white' : 'text-slate-900'}`}>
                         {cat.name}
                       </p>
-                      <p className={`text-[10px] md:text-xs mt-0.5 leading-tight ${cat.solid ? 'text-blue-200' : 'text-slate-500'}`}>
+                      <p className={`text-[10px] md:text-xs mt-0.5 leading-tight ${cat.solid ? 'text-slate-200' : 'text-slate-500'}`}>
                         {cat.desc}
                       </p>
                     </div>
@@ -339,7 +344,7 @@ export default function Home() {
           <div className="text-center">
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-900 hover:bg-blue-800 text-white font-bold rounded-xl shadow-md shadow-blue-900/20 transition-all text-sm"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#ED1C24] hover:bg-[#C41219] text-white font-bold rounded-xl shadow-md shadow-[#ED1C24]/25 transition-all text-sm"
             >
               View All 33 Products <ArrowRight className="w-4 h-4" />
             </Link>
@@ -366,20 +371,20 @@ export default function Home() {
                   alt="MODI LIFESCIENCE Manufacturing Facility"
                   className="w-full h-[460px] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/50 to-transparent rounded-3xl" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#12133D]/60 to-transparent rounded-3xl" />
               </div>
 
               {/* Overlapping "Our Commitment" callout card */}
               <motion.div
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -bottom-6 -right-4 bg-gradient-to-br from-emerald-600 to-emerald-700 text-white p-5 rounded-2xl shadow-2xl max-w-[200px] z-10"
+                className="absolute -bottom-6 -right-4 bg-gradient-to-br from-[#39B54A] to-[#2B8C39] text-white p-5 rounded-2xl shadow-2xl max-w-[200px] z-10"
               >
                 <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center mb-2">
                   <HeartHandshake className="w-4 h-4" />
                 </div>
                 <p className="font-extrabold text-sm leading-tight">Our Commitment</p>
-                <p className="text-xs text-emerald-100 mt-1 leading-relaxed">Quality without compromise, at every stage of manufacturing.</p>
+                <p className="text-xs text-sky-100 mt-1 leading-relaxed">Quality without compromise, at every stage of manufacturing.</p>
               </motion.div>
             </motion.div>
 
@@ -391,7 +396,7 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="lg:w-1/2 pt-4 lg:pt-0"
             >
-              <span className="text-xs font-bold text-blue-700 uppercase tracking-widest bg-blue-50 px-3.5 py-1 rounded-full border border-blue-100 mb-4 inline-block">
+              <span className="text-xs font-bold text-[#2E3092] uppercase tracking-widest bg-[#EEF0FB] px-3.5 py-1 rounded-full border border-[#2E3092]/20 mb-4 inline-block">
                 Our Differentiators
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
@@ -413,7 +418,7 @@ export default function Home() {
                       transition={{ duration: 0.4, delay: i * 0.07 }}
                       className="flex items-start gap-4"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className={`w-10 h-10 rounded-xl ${item.colorBg} ${item.colorText} flex items-center justify-center flex-shrink-0 mt-0.5`}>
                         <Icon className="w-5 h-5" />
                       </div>
                       <div>
@@ -426,7 +431,7 @@ export default function Home() {
               </div>
 
               <div className="mt-8">
-                <Link to="/about" className="inline-flex items-center text-blue-600 font-bold hover:text-blue-800 text-sm">
+                <Link to="/about" className="inline-flex items-center text-[#2E3092] font-bold hover:text-[#1F2066] text-sm">
                   Learn More About Us <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Link>
               </div>
@@ -435,9 +440,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          5. ABOUT COMPANY BLURB
-         ═══════════════════════════════════════════════════════ */}
+      {/* ═══ 5. ABOUT COMPANY BLURB ═══ */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="flex flex-col lg:flex-row items-center gap-12">
@@ -449,13 +452,13 @@ export default function Home() {
               className="lg:w-1/2 relative overflow-hidden rounded-3xl shadow-2xl"
             >
               <img src="/images/lab.jpg" alt="Quality Control Laboratory" className="w-full h-[420px] object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2E3092]/60 to-transparent" />
               <motion.div
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md px-5 py-3 rounded-2xl border border-white shadow-lg text-slate-900"
               >
-                <div className="text-xl font-black text-blue-900">ISO 9001:2015</div>
+                <div className="text-xl font-black text-[#2E3092]">ISO 9001:2015</div>
                 <div className="text-xs text-slate-600 font-semibold">Quality Certified Facility</div>
               </motion.div>
             </motion.div>
@@ -467,13 +470,13 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="lg:w-1/2"
             >
-              <span className="text-xs font-bold text-green-700 uppercase tracking-widest bg-green-50 px-3.5 py-1 rounded-full border border-green-100 mb-4 inline-block">
+              <span className="text-xs font-bold text-[#39B54A] uppercase tracking-widest bg-[#EDF8EE] px-3.5 py-1 rounded-full border border-[#39B54A]/30 mb-4 inline-block">
                 About Our Company
               </span>
-              <h3 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 leading-tight">
+              <h3 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
                 Pioneering the Future of Natural Medicine
               </h3>
-              <p className="text-gray-600 mb-6 leading-relaxed">
+              <p className="text-slate-600 mb-6 leading-relaxed">
                 MODI LIFESCIENCE PRIVATE LIMITED combines centuries-old traditional wisdom with modern manufacturing technology to create highly effective, safe, and natural healthcare solutions.
               </p>
               <ul className="space-y-3 mb-8">
@@ -484,13 +487,13 @@ export default function Home() {
                   "33+ pharmaceutical product formulations",
                   "Full regulatory compliance with CDSCO & State Drug Authorities",
                 ].map((pt, i) => (
-                  <li key={i} className="flex items-start text-gray-700 text-sm">
-                    <CheckCircle className="w-5 h-5 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
+                  <li key={i} className="flex items-start text-slate-700 text-sm">
+                    <CheckCircle className="w-5 h-5 text-[#39B54A] mr-3 mt-0.5 flex-shrink-0" />
                     {pt}
                   </li>
                 ))}
               </ul>
-              <Link to="/about" className="inline-flex items-center text-blue-600 font-bold hover:text-blue-800 text-sm">
+              <Link to="/about" className="inline-flex items-center text-[#2E3092] font-bold hover:text-[#1F2066] text-sm">
                 Read More About Us <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </motion.div>
@@ -498,14 +501,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          6. MANUFACTURING PROCESS STRIP
-         ═══════════════════════════════════════════════════════ */}
-      <section className="py-16 bg-gradient-to-r from-slate-900 to-blue-950 text-white">
+      {/* ═══ 6. MANUFACTURING PROCESS STRIP ═══ */}
+      <section className="py-16 bg-gradient-to-r from-[#12133D] via-[#1E2065] to-[#0E1033] text-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-extrabold">Our Manufacturing Journey</h2>
-            <p className="text-slate-400 text-sm mt-2">Every product passes through 6 rigorous quality stages</p>
+            <p className="text-slate-300 text-sm mt-2">Every product passes through 6 rigorous quality stages</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {PROCESS.map((p, i) => {
@@ -519,13 +520,13 @@ export default function Home() {
                     transition={{ duration: 0.35, delay: i * 0.07 }}
                     className="flex flex-col items-center gap-2 px-4 py-4 rounded-2xl bg-white/10 border border-white/15 min-w-[90px] text-center"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-white/10 text-emerald-400 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 text-[#29ABE2] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-xs font-bold text-white">{p.step}</span>
                   </motion.div>
                   {i < PROCESS.length - 1 && (
-                    <ChevronRight className="w-5 h-5 text-slate-500 hidden sm:block" />
+                    <ChevronRight className="w-5 h-5 text-slate-400 hidden sm:block" />
                   )}
                 </React.Fragment>
               );
@@ -534,9 +535,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          7. CERTIFICATIONS STRIP
-         ═══════════════════════════════════════════════════════ */}
+      {/* ═══ 7. CERTIFICATIONS STRIP ═══ */}
       <section className="py-12 bg-white border-y border-slate-200">
         <div className="container mx-auto px-4 max-w-4xl">
           <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">Certifications & Accreditations</p>
@@ -550,7 +549,7 @@ export default function Home() {
                 transition={{ duration: 0.35, delay: i * 0.06 }}
                 className="flex items-center gap-2.5 px-5 py-3 rounded-xl border border-slate-200 bg-slate-50 shadow-xs"
               >
-                <Award className="w-5 h-5 text-blue-600" />
+                <Award className="w-5 h-5 text-[#2E3092]" />
                 <span className="text-sm font-bold text-slate-800">{cert}</span>
               </motion.div>
             ))}
@@ -558,13 +557,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          8. TESTIMONIALS
-         ═══════════════════════════════════════════════════════ */}
+      {/* ═══ 8. TESTIMONIALS ═══ */}
       <section className="py-16 md:py-20 bg-slate-50">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-14">
-            <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest bg-emerald-50 px-3.5 py-1 rounded-full border border-emerald-100 mb-3 inline-block">
+            <span className="text-xs font-bold text-[#39B54A] uppercase tracking-widest bg-[#EDF8EE] px-3.5 py-1 rounded-full border border-[#39B54A]/30 mb-3 inline-block">
               Client & Partner Feedback
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">What Our Partners Say</h2>
@@ -599,7 +596,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="bg-white rounded-2xl p-6 md:p-7 border border-slate-200 shadow-xs hover:shadow-lg hover:border-blue-200 transition-all flex flex-col justify-between"
+                className="bg-white rounded-2xl p-6 md:p-7 border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#29ABE2]/50 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex gap-1 mb-4">
@@ -619,9 +616,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          9. BULK SUPPLY CALLOUT — Reference B "Need Emergency Help?" reframed for B2B
-         ═══════════════════════════════════════════════════════ */}
+      {/* ═══ 9. BULK SUPPLY CALLOUT ═══ */}
       <section className="py-8 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div
@@ -629,20 +624,20 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-gradient-to-r from-emerald-700 to-emerald-800 rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 shadow-2xl"
+            className="bg-gradient-to-r from-[#2E3092] via-[#24267A] to-[#1E2065] rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 shadow-2xl text-white"
           >
             <div className="w-16 h-16 rounded-2xl bg-white/15 text-white flex items-center justify-center flex-shrink-0">
-              <Factory className="w-8 h-8" />
+              <Factory className="w-8 h-8 text-[#29ABE2]" />
             </div>
-            <div className="text-white flex-1 text-center md:text-left">
+            <div className="flex-1 text-center md:text-left">
               <h3 className="text-xl md:text-2xl font-extrabold mb-1">Need Bulk Supply or a Manufacturing Partner?</h3>
-              <p className="text-emerald-100 text-sm leading-relaxed">
+              <p className="text-slate-200 text-sm leading-relaxed">
                 We specialize in contract manufacturing, white-label pharma, and wholesale supply. Our team responds within 24 hours.
               </p>
             </div>
             <Link
               to="/contact"
-              className="bg-white text-emerald-800 hover:bg-emerald-50 px-7 py-3 rounded-xl font-bold text-sm transition-all shadow-md flex-shrink-0 whitespace-nowrap"
+              className="bg-[#ED1C24] hover:bg-[#C41219] text-white px-7 py-3 rounded-xl font-bold text-sm transition-all shadow-md flex-shrink-0 whitespace-nowrap"
             >
               Contact Us Today
             </Link>
@@ -650,10 +645,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          10. CTA SECTION
-         ═══════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-gradient-to-r from-blue-900 to-slate-900 text-white text-center relative overflow-hidden">
+      {/* ═══ 10. CTA SECTION ═══ */}
+      <section className="py-20 bg-gradient-to-r from-[#1E2065] to-[#0E1033] text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <img src="/images/lab.jpg" alt="" className="w-full h-full object-cover" />
         </div>
@@ -661,11 +654,11 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
             Partner With Us for Contract Manufacturing
           </h2>
-          <p className="text-blue-100 mb-8 text-lg">
+          <p className="text-slate-200 mb-8 text-lg">
             Looking for a reliable manufacturing partner for your Ayurvedic brand? We offer end-to-end third-party manufacturing with strict quality compliance.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/contact" className="bg-emerald-500 hover:bg-emerald-400 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-emerald-500/25 transition-all text-sm">
+            <Link to="/contact" className="bg-[#ED1C24] hover:bg-[#C41219] text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-[#ED1C24]/30 transition-all text-sm">
               Get in Touch Today
             </Link>
             <Link to="/services" className="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 rounded-xl font-semibold backdrop-blur-md transition-all text-sm">

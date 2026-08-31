@@ -1,10 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+
+  /* Brand Palette Tokens */
+  --color-brand-navy: #2E3092;
+  --color-brand-navy-dark: #1F2066;
+  --color-brand-navy-light: #3F42B5;
+  --color-brand-navy-subtle: #EEF0FB;
+
+  --color-brand-skyblue: #29ABE2;
+  --color-brand-skyblue-dark: #1988B8;
+  --color-brand-skyblue-light: #44B9EB;
+  --color-brand-skyblue-subtle: #E8F6FC;
+
+  --color-brand-green: #39B54A;
+  --color-brand-green-dark: #2B8C39;
+  --color-brand-green-light: #52C762;
+  --color-brand-green-subtle: #EDF8EE;
+
+  --color-brand-red: #ED1C24;
+  --color-brand-red-dark: #C41219;
+  --color-brand-red-light: #F2474E;
+  --color-brand-red-subtle: #FDF0F1;
+
+  --color-brand-black: #1A1A1A;
+  --color-brand-charcoal: #2A2A2A;
+  --color-brand-dark: #0D0F2E;
+}
+
+:root {
+  --brand-navy: #2E3092;
+  --brand-navy-dark: #1F2066;
+  --brand-skyblue: #29ABE2;
+  --brand-green: #39B54A;
+  --brand-red: #ED1C24;
+  --brand-black: #1A1A1A;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #f9fafb;
+  color: #1A1A1A;
+  background-color: #F8FAFC;
+  overflow-x: hidden;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: #29ABE2;
+  color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }

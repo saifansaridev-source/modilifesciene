@@ -84,32 +84,32 @@ export default function Dashboard() {
       value: totalProducts, 
       subtext: "Published & synced",
       icon: Package, 
-      color: "text-blue-600", 
-      bg: "bg-blue-50 border-blue-100" 
+      color: "text-[#2E3092]", 
+      bg: "bg-[#EEF0FB] border-[#2E3092]/15" 
     },
     { 
       title: "Active Categories", 
       value: `${activeCategoriesCount} / ${ALL_CATEGORIES.length}`, 
       subtext: "Dosage forms available",
       icon: Layers, 
-      color: "text-emerald-600", 
-      bg: "bg-emerald-50 border-emerald-100" 
+      color: "text-[#29ABE2]", 
+      bg: "bg-[#E8F6FC] border-[#29ABE2]/15" 
     },
     { 
       title: "Featured Formulations", 
       value: featuredCount, 
       subtext: "Highlighted on public pages",
       icon: Sparkles, 
-      color: "text-purple-600", 
-      bg: "bg-purple-50 border-purple-100" 
+      color: "text-[#39B54A]", 
+      bg: "bg-[#EDF8EE] border-[#39B54A]/15" 
     },
     { 
       title: "Quality Compliance", 
       value: "100%", 
       subtext: "GMP & ISO 9001:2015",
       icon: CheckCircle2, 
-      color: "text-emerald-600", 
-      bg: "bg-emerald-50 border-emerald-100" 
+      color: "text-[#ED1C24]", 
+      bg: "bg-[#FDF0F1] border-[#ED1C24]/15" 
     },
   ];
 
@@ -132,12 +132,12 @@ export default function Dashboard() {
             disabled={loading}
             className="flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-blue-600' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#2E3092]' : ''}`} />
             Refresh Data
           </button>
           <Link
             to="/admin/products"
-            className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition-colors"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#2E3092] hover:bg-[#1F2066] text-white rounded-xl text-xs font-bold shadow-sm transition-colors"
           >
             <Plus className="w-3.5 h-3.5" /> Add Product
           </Link>
@@ -179,7 +179,7 @@ export default function Dashboard() {
               <h2 className="text-base font-bold text-slate-900">Formulations by Category</h2>
               <p className="text-xs text-slate-500">Distribution across all 7 dosage categories</p>
             </div>
-            <Link to="/admin/products" className="text-xs font-semibold text-blue-600 hover:text-blue-700">
+            <Link to="/admin/products" className="text-xs font-semibold text-[#2E3092] hover:text-[#29ABE2]">
               Manage All →
             </Link>
           </div>
@@ -197,8 +197,8 @@ export default function Dashboard() {
                   </div>
                   <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500"
-                      style={{ width: `${percent}%` }}
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{ width: `${percent}%`, background: 'linear-gradient(90deg, #2E3092 0%, #29ABE2 100%)' }}
                     />
                   </div>
                 </div>
@@ -209,9 +209,9 @@ export default function Dashboard() {
 
         {/* Quick Actions & Live Links (1 col) */}
         <div className="space-y-4 flex flex-col justify-between">
-          <div className="bg-gradient-to-br from-blue-900 to-slate-900 text-white rounded-2xl p-6 shadow-md space-y-4">
+          <div className="bg-gradient-to-br from-[#0E1033] to-[#1E2065] text-white rounded-2xl p-6 shadow-md space-y-4">
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded-md border border-emerald-400/20">
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#39B54A] bg-[#39B54A]/10 px-2.5 py-1 rounded-md border border-[#39B54A]/20">
                 Quick Action
               </span>
               <h3 className="text-lg font-extrabold mt-2.5">Add New Product</h3>
@@ -221,7 +221,7 @@ export default function Dashboard() {
             </div>
             <Link
               to="/admin/products"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs transition-colors shadow-md shadow-emerald-500/20"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#ED1C24] hover:bg-[#C41219] text-white font-bold rounded-xl text-xs transition-colors shadow-md shadow-[#ED1C24]/20"
             >
               <Plus className="w-4 h-4" /> Open Product Manager
             </Link>
@@ -234,7 +234,7 @@ export default function Dashboard() {
                 to="/products"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors border border-slate-100"
+                className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-[#EEF0FB] text-xs font-semibold text-slate-700 hover:text-[#2E3092] transition-colors border border-slate-100"
               >
                 <span>Public Products Page</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -243,7 +243,7 @@ export default function Dashboard() {
                 to="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors border border-slate-100"
+                className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-[#EEF0FB] text-xs font-semibold text-slate-700 hover:text-[#2E3092] transition-colors border border-slate-100"
               >
                 <span>Public Homepage</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -262,7 +262,7 @@ export default function Dashboard() {
           </div>
           <Link
             to="/admin/products"
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+            className="text-xs font-semibold text-[#2E3092] hover:text-[#29ABE2] flex items-center gap-1"
           >
             View All ({totalProducts}) →
           </Link>
@@ -302,7 +302,7 @@ export default function Dashboard() {
                           <div>
                             <p className="font-bold text-slate-900 text-xs">{prod.name}</p>
                             {prod.isFeatured && (
-                              <span className="text-[9px] font-extrabold text-emerald-600">★ Featured</span>
+                              <span className="text-[9px] font-extrabold text-[#39B54A]">★ Featured</span>
                             )}
                           </div>
                         </div>
@@ -311,7 +311,7 @@ export default function Dashboard() {
                         {prod.composition}
                       </td>
                       <td className="px-5 py-3.5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-800 border border-blue-100">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EEF0FB] text-[#2E3092] border border-[#2E3092]/15">
                           {prod.category}
                         </span>
                       </td>
@@ -321,7 +321,7 @@ export default function Dashboard() {
                       <td className="px-5 py-3.5 text-right">
                         <Link
                           to="/admin/products"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E3092] hover:text-[#29ABE2]"
                         >
                           <Edit3 className="w-3.5 h-3.5" /> Edit
                         </Link>

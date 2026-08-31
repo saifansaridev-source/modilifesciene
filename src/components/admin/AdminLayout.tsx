@@ -33,18 +33,21 @@ export default function AdminLayout() {
 
       {/* Sidebar */}
       <div className={`
-        fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 text-white border-r border-slate-800 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 flex flex-col justify-between
+        fixed inset-y-0 left-0 z-50 w-64 bg-[#12133D] text-white border-r border-[#2E3092]/30 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 flex flex-col justify-between
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
       `}>
         <div>
           {/* Logo Brand Header */}
-          <div className="flex items-center justify-between h-16 px-4 border-b border-slate-800 bg-slate-950">
+          <div className="flex items-center justify-between h-16 px-4 border-b border-[#2E3092]/30 bg-[#0E1033]">
             <Link to="/admin" className="flex items-center gap-2">
-              <img 
-                src="/images/logo.png" 
-                alt="MODI LIFESCIENCE" 
-                className="h-9 w-auto object-contain rounded"
-              />
+              <div className="bg-white p-1 rounded-lg">
+                <img 
+                  src="/images/logo.png" 
+                  alt="MODI LIFESCIENCE" 
+                  className="h-7 w-auto object-contain"
+                  onError={(e: any) => { e.target.src = '/images/logo.svg'; }}
+                />
+              </div>
             </Link>
             <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-slate-400 hover:text-white" aria-label="Close sidebar">
               <X className="w-5 h-5" />
@@ -67,12 +70,12 @@ export default function AdminLayout() {
                       onClick={() => setSidebarOpen(false)}
                       className={`flex items-center justify-between px-3.5 py-2.5 text-sm font-medium rounded-xl transition-all ${
                         isActive 
-                          ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30 font-semibold' 
-                          : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                          ? 'bg-[#2E3092] text-white shadow-md shadow-[#2E3092]/30 font-semibold' 
+                          : 'text-slate-300 hover:bg-white/10 hover:text-white'
                       }`}
                     >
                       <div className="flex items-center">
-                        <Icon className={`w-4 h-4 mr-3 ${isActive ? 'text-white' : 'text-slate-400'}`} />
+                        <Icon className={`w-4 h-4 mr-3 ${isActive ? 'text-[#29ABE2]' : 'text-slate-400'}`} />
                         <span>{item.name}</span>
                       </div>
                     </Link>
@@ -84,21 +87,21 @@ export default function AdminLayout() {
         </div>
 
         {/* User profile & Logout footer */}
-        <div className="p-4 border-t border-slate-800 bg-slate-950/60">
+        <div className="p-4 border-t border-[#2E3092]/30 bg-[#0E1033]/80">
           <div className="flex items-center justify-between mb-3 px-2">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-xs">
+              <div className="w-7 h-7 rounded-full bg-[#29ABE2]/20 text-[#29ABE2] flex items-center justify-center font-bold text-xs">
                 A
               </div>
               <div className="overflow-hidden">
                 <p className="text-xs font-semibold text-white truncate">{user?.email || 'admin@modilifescience.com'}</p>
-                <p className="text-[10px] text-emerald-400 font-medium">Administrator</p>
+                <p className="text-[10px] text-[#39B54A] font-medium">Administrator</p>
               </div>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-[#ED1C24] hover:text-red-300 hover:bg-red-500/10 rounded-xl transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
@@ -125,7 +128,7 @@ export default function AdminLayout() {
               <input
                 type="text"
                 placeholder="Search products, catalogue..."
-                className="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                className="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#29ABE2] focus:bg-white transition-all"
               />
             </div>
           </div>
@@ -135,7 +138,7 @@ export default function AdminLayout() {
               to="/products"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex text-xs font-semibold text-blue-600 hover:text-blue-700 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors"
+              className="hidden sm:inline-flex text-xs font-semibold text-[#2E3092] hover:text-white px-3 py-1.5 rounded-lg bg-[#EEF0FB] hover:bg-[#2E3092] transition-colors"
             >
               View Live Website ↗
             </Link>
@@ -144,9 +147,9 @@ export default function AdminLayout() {
             </button>
             <button className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-100 relative">
               <Bell className="w-4 h-4" />
-              <span className="absolute top-1 right-1 block h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white" />
+              <span className="absolute top-1 right-1 block h-2 w-2 rounded-full bg-[#39B54A] ring-2 ring-white" />
             </button>
-            <div className="h-8 w-8 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-xs border border-blue-200">
+            <div className="h-8 w-8 rounded-full bg-[#EEF0FB] text-[#2E3092] flex items-center justify-center font-bold text-xs border border-[#2E3092]/20">
               <Shield className="w-4 h-4" />
             </div>
           </div>
