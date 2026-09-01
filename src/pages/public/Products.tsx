@@ -191,7 +191,7 @@ export default function Products() {
                 transition={{ duration: 0.55, delay: 0.32 }}
                 className="text-base md:text-lg text-slate-200 leading-relaxed max-w-xl"
               >
-                Explore our comprehensive range of high-efficacy Ayurvedic, Unani, and allopathic pharmaceutical preparations manufactured under strict GMP & ISO quality compliance.
+                Explore our comprehensive range of high-efficacy Allopathic, Herbal, and Ayurvedic pharmaceutical preparations sourced exclusively from GMP-certified manufacturing units.
               </motion.p>
 
               <motion.div
@@ -220,7 +220,7 @@ export default function Products() {
                 transition={{ duration: 0.5, delay: 0.54 }}
                 className="flex flex-wrap gap-3 pt-2"
               >
-                {['33+ Formulations', 'GMP Certified', '7 Dosage Categories', 'ISO 9001:2015'].map((b, i) => (
+                {['33+ Formulations', 'GMP-Certified Sourcing', '7 Dosage Categories', 'ISO Standards'].map((b, i) => (
                   <div key={i} className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#29ABE2] flex-shrink-0" />
                     <span className="text-xs font-semibold text-white/90">{b}</span>
@@ -258,7 +258,7 @@ export default function Products() {
               <div className="absolute -right-4 top-1/2 -translate-y-1/2 flex flex-col gap-4">
                 {[
                   { label: '7 Dosage Categories', sub: 'Tablets to Injectables', icon: Layers },
-                  { label: 'GMP & ISO Certified', sub: 'Batch Quality Assured', icon: ShieldCheck },
+                  { label: 'GMP-Certified Units', sub: 'Batch Quality Assured', icon: ShieldCheck },
                 ].map((card, i) => {
                   const CardIcon = card.icon;
                   return (
@@ -670,17 +670,17 @@ export default function Products() {
         </div>
       </section>
 
-      {/* 7. CONTRACT MANUFACTURING CTA */}
+      {/* 7. CONTRACT SOURCING CTA */}
       <section className="bg-gradient-to-r from-[#1E2065] to-[#0E1033] text-white py-16">
         <div className="container mx-auto px-4 text-center max-w-3xl">
           <span className="text-xs font-bold uppercase tracking-wider text-[#39B54A] bg-[#39B54A]/10 px-3 py-1 rounded-full border border-[#39B54A]/20 mb-4 inline-block">
-            Third-Party & Contract Manufacturing
+            Third-Party & Contract Sourcing
           </span>
           <h2 className="text-2xl md:text-4xl font-extrabold mb-4">
             Need Custom Formulations or Bulk Supply?
           </h2>
           <p className="text-slate-200 text-sm md:text-base mb-8">
-            MODI LIFESCIENCE provides end-to-end manufacturing, custom formulation testing, and regulatory support for institutional buyers and pharma brands.
+            MODI LIFESCIENCE coordinates end-to-end third-party supply, batch verification, and regulatory support for institutional buyers and pharmaceutical brands.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
@@ -696,7 +696,7 @@ export default function Products() {
               <Phone className="w-4 h-4" /> Call: +91 63760 19655
             </a>
             <a
-              href="https://wa.me/916376019655?text=Hello%20MODI%20LIFESCIENCE,%20I%20am%20interested%20in%20bulk%20procurement%20and%20contract%20manufacturing."
+              href="https://wa.me/916376019655?text=Hello%20MODI%20LIFESCIENCE,%20I%20am%20interested%20in%20bulk%20procurement%20and%20contract%20sourcing."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-3 bg-[#39B54A] hover:bg-[#2B8C39] text-white font-semibold rounded-xl transition-all text-sm flex items-center justify-center gap-2 shadow-md"
@@ -786,7 +786,7 @@ export default function Products() {
 
                     <div className="flex items-center gap-1.5 pt-1 text-[11px] sm:text-xs font-semibold text-[#39B54A]">
                       <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#39B54A] flex-shrink-0" />
-                      <span>GMP & ISO 9001:2015 Certified Formulation</span>
+                      <span>GMP-Certified Partner Formulation</span>
                     </div>
                   </div>
 

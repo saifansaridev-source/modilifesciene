@@ -106,7 +106,7 @@ export default function Dashboard() {
     { 
       title: "Quality Compliance", 
       value: "100%", 
-      subtext: "GMP & ISO 9001:2015",
+      subtext: "GMP & ISO Partner Standards",
       icon: CheckCircle2, 
       color: "text-[#ED1C24]", 
       bg: "bg-[#FDF0F1] border-[#ED1C24]/15" 

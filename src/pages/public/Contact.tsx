@@ -20,9 +20,9 @@ const DEPARTMENTS = [
   },
   {
     icon: Building2,
-    title: "Contract Manufacturing",
-    desc: "Discuss third-party manufacturing, custom formulation projects, and timelines.",
-    email: "manufacturing@modilifescience.com",
+    title: "Contract Sourcing & Supply",
+    desc: "Discuss third-party sourcing, private label requirements, and supply timelines.",
+    email: "sourcing@modilifescience.com",
     bg: "bg-[#EDF8EE]",
     color: "text-[#39B54A]",
     border: "border-[#39B54A]/20",
@@ -49,9 +49,9 @@ const DEPARTMENTS = [
 
 const FAQS = [
   { q: "How soon will I receive a response after contacting you?", a: "We typically respond to all inquiries within 24–48 business hours. For urgent matters, please call or WhatsApp us directly at +91 63760 19655." },
-  { q: "Can I visit the manufacturing facility?", a: "Yes, we welcome serious business partners for facility visits. Please schedule an appointment in advance through our contact form or by calling our office." },
-  { q: "Do you offer product samples before bulk ordering?", a: "Absolutely. Sample development is part of our standard contract manufacturing workflow. Contact our sales team to initiate sample request." },
-  { q: "What information should I provide when inquiring about contract manufacturing?", a: "Please share your product type, formulation details (if available), targeted pack size, approximate annual requirement, and any regulatory requirements (state, national, or export)." },
+  { q: "Can I visit partner manufacturing facilities?", a: "Yes, we welcome serious business partners for scheduled partner facility audits. Please coordinate an appointment in advance with our business development team." },
+  { q: "Do you offer product samples before bulk ordering?", a: "Absolutely. Sample review is part of our standard third-party sourcing workflow. Contact our sales team to initiate sample requests." },
+  { q: "What information should I provide when inquiring about contract sourcing?", a: "Please share your product type, target composition/pack size, approximate annual volume, and any regulatory specifications (state, national, or export)." },
 ];
 
 export default function Contact() {
@@ -239,10 +239,10 @@ export default function Contact() {
               <div className="bg-gradient-to-br from-[#2E3092] to-[#1E2065] text-white rounded-2xl p-6 shadow-md">
                 <div className="flex items-center gap-2 mb-3">
                   <ShieldCheck className="w-5 h-5 text-[#39B54A]" />
-                  <span className="text-sm font-bold">ISO 9001:2015 & GMP Certified</span>
+                  <span className="text-sm font-bold">GMP & ISO Certified Partner Facilities</span>
                 </div>
                 <p className="text-xs text-slate-200 leading-relaxed">
-                  All manufacturing, quality control, and compliance processes are certified under Indian and international standards.
+                  All products are sourced from audited partner facilities certified under WHO-GMP, ISO 9001:2015, and CDSCO standards.
                 </p>
               </div>
             </div>

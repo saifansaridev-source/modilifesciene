@@ -42,7 +42,7 @@ export default function PublicLayout() {
           </div>
           <div className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-[#39B54A] animate-pulse" />
-            <span className="font-medium text-emerald-300">ISO 9001:2015 & GMP Certified Company</span>
+            <span className="font-medium text-emerald-300">Partnered with GMP & ISO Certified Manufacturers</span>
           </div>
         </div>
       </div>
@@ -199,7 +199,7 @@ export default function PublicLayout() {
               </div>
             </div>
             <p className="text-slate-300 text-sm mb-6 leading-relaxed">
-              Leading manufacturer of authentic Ayurvedic and Unani pharmaceutical preparations, blending ancient wisdom with modern science.
+              Trusted sourcing and marketing partner for authentic Allopathic, Herbal, and Ayurvedic medicines, partnering exclusively with GMP-certified manufacturers.
             </p>
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <span className="w-2 h-2 rounded-full bg-[#39B54A]"></span>
@@ -225,10 +225,10 @@ export default function PublicLayout() {
               Our Services
             </h3>
             <ul className="space-y-2.5 text-slate-300 text-sm">
-              <li>Ayurvedic Formulations</li>
-              <li>Unani Preparations</li>
-              <li>Contract & Third-Party Manufacturing</li>
-              <li>Quality & Efficacy Testing</li>
+              <li>Allopathic Formulations</li>
+              <li>Ayurvedic & Herbal Medicines</li>
+              <li>Contract Sourcing & Supply</li>
+              <li>Quality Assurance & Verification</li>
             </ul>
           </div>
 

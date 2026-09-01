@@ -16,13 +16,13 @@ const STATS = [
 ];
 
 const HERO_TRUST_CARDS = [
-  { label: "GMP & WHO-GMP Certified", sub: "Manufacturing Excellence", icon: Shield },
-  { label: "ISO 9001:2015 Certified", sub: "Quality Management System", icon: Award },
-  { label: "33+ Products Manufactured", sub: "Across 7 Dosage Categories", icon: Package },
+  { label: "GMP-Certified Sourcing", sub: "Partner Manufacturing Standards", icon: Shield },
+  { label: "ISO Quality Standards", sub: "Verified Partner Compliance", icon: Award },
+  { label: "33+ Formulations", sub: "Across 7 Dosage Categories", icon: Package },
 ];
 
 const TRUST_BADGES = [
-  { icon: Shield, label: "GMP Certified Manufacturing" },
+  { icon: Shield, label: "GMP-Certified Partner Network" },
   { icon: Globe, label: "Pan-India & Export Supply" },
   { icon: CheckCircle, label: "Full Regulatory Compliance" },
   { icon: HeartHandshake, label: "Dedicated Quality Team" },
@@ -30,12 +30,12 @@ const TRUST_BADGES = [
 
 // Color assignments rotating strictly through brand palette: navy, skyblue, green, red
 const WHY_US = [
-  { icon: Shield, title: "Quality Assurance", desc: "GMP & ISO 9001:2015 certified manufacturing with triple-stage quality control.", colorBg: "bg-[#EEF0FB]", colorText: "text-[#2E3092]" },
+  { icon: Shield, title: "Quality Assurance", desc: "Products sourced exclusively from GMP & ISO certified manufacturers with rigorous multi-stage quality verification.", colorBg: "bg-[#EEF0FB]", colorText: "text-[#2E3092]" },
   { icon: Globe, title: "Pan-India Distribution", desc: "Nationwide logistics network covering all major pharmaceutical markets.", colorBg: "bg-[#E8F6FC]", colorText: "text-[#29ABE2]" },
-  { icon: Microscope, title: "Expert R&D Team", desc: "Qualified pharmacists and researchers driving innovation in formulation.", colorBg: "bg-[#EDF8EE]", colorText: "text-[#39B54A]" },
-  { icon: HeartHandshake, title: "Ethical Manufacturing", desc: "No shortcuts — authentic ingredient sourcing and honest labelling at every step.", colorBg: "bg-[#FDF0F1]", colorText: "text-[#ED1C24]" },
+  { icon: Microscope, title: "Expert QC Team", desc: "Qualified pharmacists and analytical specialists ensuring strict batch standards.", colorBg: "bg-[#EDF8EE]", colorText: "text-[#39B54A]" },
+  { icon: HeartHandshake, title: "Ethical Sourcing", desc: "No shortcuts — authentic ingredient sourcing, verified manufacturers, and honest labelling at every step.", colorBg: "bg-[#FDF0F1]", colorText: "text-[#ED1C24]" },
   { icon: Zap, title: "Regulatory Compliance", desc: "Full compliance with CDSCO, IP standards, and state drug authority norms.", colorBg: "bg-[#EEF0FB]", colorText: "text-[#2E3092]" },
-  { icon: Users, title: "Client-First Support", desc: "Dedicated account management for contract partners and institutional buyers.", colorBg: "bg-[#EDF8EE]", colorText: "text-[#39B54A]" },
+  { icon: Users, title: "Client-First Support", desc: "Dedicated account management for wholesale partners and institutional buyers.", colorBg: "bg-[#EDF8EE]", colorText: "text-[#39B54A]" },
 ];
 
 const CATEGORIES = [
@@ -49,10 +49,10 @@ const CATEGORIES = [
 ];
 
 const PROCESS = [
+  { step: "Partner Selection", icon: Shield },
   { step: "Sourcing", icon: Leaf },
-  { step: "Testing", icon: Microscope },
-  { step: "Formulation", icon: Factory },
-  { step: "QC", icon: Shield },
+  { step: "QC Testing", icon: Microscope },
+  { step: "Verification", icon: CheckCircle },
   { step: "Packaging", icon: Package },
   { step: "Distribution", icon: Globe },
 ];
@@ -106,7 +106,7 @@ export default function Home() {
         >
           <img
             src="/images/hero.jpg"
-            alt="MODI LIFESCIENCE Pharmaceutical Manufacturing"
+            alt="MODI LIFESCIENCE Pharmaceutical Sourcing & Distribution"
             className="w-full h-full object-cover object-center"
           />
           {/* Brand Navy -> Sky Blue Diagonal Overlay */}
@@ -137,7 +137,7 @@ export default function Home() {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-[#39B54A]/20 border border-[#39B54A]/40 text-[#52C762] text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                  <Leaf className="w-3.5 h-3.5 text-[#39B54A]" /> Ancient Wisdom, Modern Science
+                  <Leaf className="w-3.5 h-3.5 text-[#39B54A]" /> Allopathic, Herbal & Ayurvedic Medicines
                 </span>
               </motion.div>
 
@@ -148,11 +148,11 @@ export default function Home() {
                 transition={{ duration: 0.65, delay: 0.2 }}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight"
               >
-                Traditional Medicine<br />
+                Authentic Medicine<br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29ABE2] to-[#39B54A]">
-                  Modern
+                  Quality
                 </span>{' '}
-                Precision.
+                Sourcing.
               </motion.h1>
 
               {/* Subtext */}
@@ -162,7 +162,7 @@ export default function Home() {
                 transition={{ duration: 0.55, delay: 0.32 }}
                 className="text-base md:text-lg text-slate-200 leading-relaxed max-w-xl"
               >
-                MODI LIFESCIENCE PRIVATE LIMITED is a GMP-certified manufacturer of authentic Ayurvedic, Unani, and pharmaceutical formulations. Trusted by distributors and healthcare providers across India.
+                MODI LIFESCIENCE PRIVATE LIMITED is a trusted sourcing and marketing company for authentic Allopathic, Herbal, and Ayurvedic medicines, partnering exclusively with GMP-certified manufacturing units. Trusted by distributors and healthcare providers across India.
               </motion.p>
 
               {/* CTA Buttons */}
@@ -210,7 +210,7 @@ export default function Home() {
 
             {/* ── RIGHT COLUMN: Image + floating stat cards ── */}
             <div className="relative hidden lg:flex items-center justify-center">
-              {/* Manufacturing photo frame */}
+              {/* Partner Facility photo frame */}
               <motion.div
                 initial={{ opacity: 0, scale: 1.05 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -220,7 +220,7 @@ export default function Home() {
                 <div className="rounded-3xl overflow-hidden shadow-2xl border-2 border-white/10 aspect-[4/5]">
                   <img
                     src="/images/manufacturing.jpg"
-                    alt="GMP Pharmaceutical Manufacturing Facility"
+                    alt="GMP-Certified Partner Manufacturing Facility"
                     className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#12133D]/70 via-transparent to-transparent" />
@@ -295,7 +295,7 @@ export default function Home() {
               Product Categories
             </h2>
             <p className="text-slate-600 mt-2 max-w-xl mx-auto">
-              Seven dosage form categories manufactured under one GMP-certified roof
+              Seven dosage form categories sourced from audited GMP-certified manufacturing units
             </p>
           </div>
 
@@ -368,7 +368,7 @@ export default function Home() {
               <div className="rounded-3xl overflow-hidden shadow-2xl">
                 <img
                   src="/images/manufacturing.jpg"
-                  alt="MODI LIFESCIENCE Manufacturing Facility"
+                  alt="MODI LIFESCIENCE Partner Infrastructure"
                   className="w-full h-[460px] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#12133D]/60 to-transparent rounded-3xl" />
@@ -384,7 +384,7 @@ export default function Home() {
                   <HeartHandshake className="w-4 h-4" />
                 </div>
                 <p className="font-extrabold text-sm leading-tight">Our Commitment</p>
-                <p className="text-xs text-sky-100 mt-1 leading-relaxed">Quality without compromise, at every stage of manufacturing.</p>
+                <p className="text-xs text-sky-100 mt-1 leading-relaxed">Quality without compromise, at every stage of sourcing and supply.</p>
               </motion.div>
             </motion.div>
 
@@ -403,7 +403,7 @@ export default function Home() {
                 Why Choose MODI LIFESCIENCE?
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                We combine pharmaceutical-grade manufacturing precision with the therapeutic depth of Ayurvedic and Unani medicine — giving you a partner you can trust.
+                We combine pharmaceutical-grade sourcing rigor with the therapeutic depth of Allopathic, Herbal, and Ayurvedic medicines — giving you a trusted partner for distribution and institutional supply.
               </p>
 
               <div className="space-y-4">
@@ -458,8 +458,8 @@ export default function Home() {
                 transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute bottom-6 left-6 bg-white/90 backdrop-blur-md px-5 py-3 rounded-2xl border border-white shadow-lg text-slate-900"
               >
-                <div className="text-xl font-black text-[#2E3092]">ISO 9001:2015</div>
-                <div className="text-xs text-slate-600 font-semibold">Quality Certified Facility</div>
+                <div className="text-xl font-black text-[#2E3092]">GMP & ISO Partners</div>
+                <div className="text-xs text-slate-600 font-semibold">Strict Quality Standards</div>
               </motion.div>
             </motion.div>
 
@@ -474,17 +474,17 @@ export default function Home() {
                 About Our Company
               </span>
               <h3 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
-                Pioneering the Future of Natural Medicine
+                Pioneering the Future of Natural & Allopathic Medicine Sourcing
               </h3>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                MODI LIFESCIENCE PRIVATE LIMITED combines centuries-old traditional wisdom with modern manufacturing technology to create highly effective, safe, and natural healthcare solutions.
+                MODI LIFESCIENCE PRIVATE LIMITED combines centuries-old traditional Ayurvedic wisdom with modern pharmaceutical distribution excellence, sourcing highly effective, safe, and authentic healthcare solutions from premier GMP-certified facilities.
               </p>
               <ul className="space-y-3 mb-8">
                 {[
-                  "State-of-the-art GMP-certified manufacturing facility",
-                  "Expert team of researchers, vaidyas, and pharmacists",
-                  "Pan-India distribution network",
-                  "33+ pharmaceutical product formulations",
+                  "Exclusively partnering with GMP-certified manufacturing units",
+                  "Qualified team of pharmacists and quality assurance specialists",
+                  "Nationwide pan-India distribution network",
+                  "33+ allopathic, herbal, and ayurvedic product formulations",
                   "Full regulatory compliance with CDSCO & State Drug Authorities",
                 ].map((pt, i) => (
                   <li key={i} className="flex items-start text-slate-700 text-sm">
@@ -501,12 +501,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ 6. MANUFACTURING PROCESS STRIP ═══ */}
+      {/* ═══ 6. SOURCING & QUALITY PROCESS STRIP ═══ */}
       <section className="py-16 bg-gradient-to-r from-[#12133D] via-[#1E2065] to-[#0E1033] text-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-extrabold">Our Manufacturing Journey</h2>
-            <p className="text-slate-300 text-sm mt-2">Every product passes through 6 rigorous quality stages</p>
+            <h2 className="text-2xl md:text-3xl font-extrabold">Our Sourcing & Quality Journey</h2>
+            <p className="text-slate-300 text-sm mt-2">Every batch is verified through 6 rigorous quality assurance stages</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {PROCESS.map((p, i) => {
@@ -538,9 +538,9 @@ export default function Home() {
       {/* ═══ 7. CERTIFICATIONS STRIP ═══ */}
       <section className="py-12 bg-white border-y border-slate-200">
         <div className="container mx-auto px-4 max-w-4xl">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">Certifications & Accreditations</p>
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">Manufacturing Standards & Partner Accreditations</p>
           <div className="flex flex-wrap items-center justify-center gap-6">
-            {["ISO 9001:2015", "GMP Certified", "WHO-GMP Guidelines", "Indian Pharmacopoeia", "CDSCO Compliant"].map((cert, i) => (
+            {["ISO 9001:2015 Partners", "GMP-Certified Units", "WHO-GMP Guidelines", "Indian Pharmacopoeia", "CDSCO Compliant"].map((cert, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -566,25 +566,25 @@ export default function Home() {
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">What Our Partners Say</h2>
             <p className="text-slate-600 mt-2 max-w-xl mx-auto text-sm md:text-base">
-              Trusted by pharmaceutical distributors, healthcare institutions, and ayurvedic brands across India.
+              Trusted by pharmaceutical distributors, healthcare institutions, and brands across India.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                quote: "MODI LIFESCIENCE has been our core contract manufacturing partner for liquid syrups and solid oral dosage. Their batch-to-batch consistency, rigorous analytical testing, and on-time dispatch have helped us scale seamlessly across North India.",
+                quote: "MODI LIFESCIENCE has been our core sourcing and supply partner for liquid syrups and solid oral dosage. Their batch-to-batch consistency, rigorous analytical verification, and on-time dispatch have helped us scale seamlessly across North India.",
                 name: "Dr. Rajesh V. Sharma",
                 company: "Managing Director, AyurVeda HealthCorp, Jaipur",
                 stars: 5
               },
               {
-                quote: "Exceptional quality standards and comprehensive regulatory documentation with every single consignment. Their strict adherence to GMP norms and transparent batch release process make them one of our most dependable suppliers.",
+                quote: "Exceptional quality standards and comprehensive regulatory documentation with every single consignment. Their strict selection of GMP-certified manufacturers and transparent batch release process make them one of our most dependable vendor partners.",
                 name: "Amit K. Singhania",
                 company: "Head of Procurement, MediCare Pharma Distributors, Ahmedabad",
                 stars: 5
               },
               {
-                quote: "We partnered with MODI LIFESCIENCE for third-party manufacturing of our dry syrup and capsule formulations. Their facility cleanroom infrastructure and dedicated technical team consistently exceed audit expectations.",
+                quote: "We partnered with MODI LIFESCIENCE for third-party procurement of our dry syrup and capsule formulations. Their reliable GMP-certified partner network and dedicated quality assurance team consistently exceed our expectations.",
                 name: "Dr. Sunita Deshmukh",
                 company: "Director of Formulations, BioHerb Naturals, Pune",
                 stars: 5
@@ -630,9 +630,9 @@ export default function Home() {
               <Factory className="w-8 h-8 text-[#29ABE2]" />
             </div>
             <div className="flex-1 text-center md:text-left">
-              <h3 className="text-xl md:text-2xl font-extrabold mb-1">Need Bulk Supply or a Manufacturing Partner?</h3>
+              <h3 className="text-xl md:text-2xl font-extrabold mb-1">Need Bulk Supply or a Sourcing Partner?</h3>
               <p className="text-slate-200 text-sm leading-relaxed">
-                We specialize in contract manufacturing, white-label pharma, and wholesale supply. Our team responds within 24 hours.
+                We specialize in contract sourcing, white-label procurement facilitation, and wholesale pharma supply across India. Our team responds within 24 hours.
               </p>
             </div>
             <Link
@@ -652,10 +652,10 @@ export default function Home() {
         </div>
         <div className="container mx-auto px-4 max-w-3xl relative z-10">
           <h2 className="text-3xl md:text-4xl font-extrabold mb-6">
-            Partner With Us for Contract Manufacturing
+            Partner With Us for Wholesale & Contract Sourcing
           </h2>
           <p className="text-slate-200 mb-8 text-lg">
-            Looking for a reliable manufacturing partner for your Ayurvedic brand? We offer end-to-end third-party manufacturing with strict quality compliance.
+            Looking for a reliable distribution and sourcing partner for Allopathic, Herbal, or Ayurvedic medicines? We offer end-to-end supply backed by audited GMP-certified manufacturers.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/contact" className="bg-[#ED1C24] hover:bg-[#C41219] text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-[#ED1C24]/30 transition-all text-sm">

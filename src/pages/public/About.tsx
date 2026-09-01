@@ -10,16 +10,16 @@ import {
 const LEADERSHIP_PHOTO = "/images/leadership.jpg";
 const LEADERSHIP_TEAM = [
   {
-    name: "Mr. Ramesh Modi",
+    name: "Mr. Rishi Mittal",
     designation: "Managing Director & Founder",
-    bio: "A pharmaceutical veteran with decades of experience in Ayurvedic and Unani formulation, Mr. Ramesh Modi founded MODI LIFESCIENCE with an unwavering commitment to authentic, high-standard, and accessible healthcare solutions across India.",
-    credentials: "Senior Healthcare Executive | GMP & Quality Compliance",
+    bio: "A pharmaceutical industry veteran with decades of experience in Ayurvedic, herbal, and allopathic medicine sourcing and distribution, Mr. Rishi Mittal founded MODI LIFESCIENCE with an unwavering commitment to authentic, high-standard, and accessible healthcare solutions across India.",
+    credentials: "Senior Healthcare Executive | Quality Sourcing & Compliance",
   },
   {
-    name: "Mr. Anuj Modi",
+    name: "Mr. Anuj Mittal",
     designation: "Director — Business Development",
-    bio: "Driving MODI LIFESCIENCE's national expansion strategy, Mr. Anuj Modi leads third-party manufacturing partnerships, B2B distribution, and strategic growth for the next generation of the company.",
-    credentials: "Business Strategy | Pharma Distribution & Partnerships",
+    bio: "Driving MODI LIFESCIENCE's national expansion strategy, Mr. Anuj Mittal leads third-party manufacturing alliances, B2B distribution networks, and strategic growth for the next generation of the company.",
+    credentials: "Business Strategy | Pharma Distribution & Partner Alliances",
   },
 ];
 
@@ -27,19 +27,19 @@ const TIMELINE_MILESTONES = [
   {
     year: "2026",
     title: "Company Incorporation & Foundation",
-    desc: "MODI LIFESCIENCE PRIVATE LIMITED officially incorporated in Rajasthan (CIN: U21003RJ2026PTC112321) with a mission to bridge classical Ayurveda and modern pharma standards.",
+    desc: "MODI LIFESCIENCE PRIVATE LIMITED officially incorporated in Rajasthan (CIN: U21003RJ2026PTC112321) with a mission to bridge classical Ayurveda, herbal remedies, and modern allopathic medicine.",
     tag: "Milestone"
   },
   {
     year: "2026",
-    title: "Facility Commissioning & GMP Setup",
-    desc: "Established state-of-the-art manufacturing plant with dedicated cleanrooms, automated tableting and syrup lines, and modern analytical testing labs.",
+    title: "Partner Facility Audits & GMP Network",
+    desc: "Established strategic alliances with audited, state-of-the-art GMP-certified manufacturing plants equipped with modern cleanrooms, automated dosage lines, and advanced analytical testing labs.",
     tag: "Infrastructure"
   },
   {
     year: "2026",
-    title: "ISO 9001:2015 & Quality Certifications",
-    desc: "Achieved international quality certification for standardized manufacturing procedures and rigorous batch safety testing protocols.",
+    title: "Quality Certifications & Compliance",
+    desc: "Implemented rigorous quality verification procedures and multi-stage batch safety testing protocols across all product categories.",
     tag: "Compliance"
   },
   {
@@ -98,36 +98,36 @@ const CORE_VALUES = [
 
 const DEPARTMENTS = [
   {
-    title: "Research & Development (R&D)",
-    desc: "Formulation chemistry, stability validation, and herbal extract standardization.",
+    title: "Sourcing & Partner Alliances",
+    desc: "Evaluating and auditing GMP-certified partner facilities, raw material verification, and extract standardization.",
     icon: Microscope,
     bg: "bg-[#EEF0FB]",
     color: "text-[#2E3092]"
   },
   {
-    title: "Production & Manufacturing",
-    desc: "Automated solid, liquid, and sterile parenteral production lines adhering to GMP.",
+    title: "Operations & Supply Coordination",
+    desc: "Managing commercial batch schedules across solid, liquid, and sterile parenteral partner production lines.",
     icon: Factory,
     bg: "bg-[#EDF8EE]",
     color: "text-[#39B54A]"
   },
   {
-    title: "Quality Assurance & QC",
-    desc: "HPLC, dissolution testing, microbiology, and in-process quality control.",
+    title: "Quality Assurance & Batch QC",
+    desc: "Certificate of Analysis verification, independent batch assays, and release protocol checks.",
     icon: ShieldCheck,
     bg: "bg-[#E8F6FC]",
     color: "text-[#29ABE2]"
   },
   {
     title: "Regulatory Affairs",
-    desc: "Filing drug licenses, pharmacopoeial documentation, and regulatory dossiers.",
+    desc: "Drug licensing, pharmacopoeial documentation, batch records, and regulatory dossiers.",
     icon: Scale,
     bg: "bg-[#FDF0F1]",
     color: "text-[#ED1C24]"
   },
   {
     title: "Supply Chain & Distribution",
-    desc: "Temperature-controlled warehousing, logistics, and pan-India dispatch network.",
+    desc: "Temperature-controlled warehousing, pan-India logistics, and dedicated dispatch networks.",
     icon: Layers,
     bg: "bg-[#EEF0FB]",
     color: "text-[#2E3092]"
@@ -137,19 +137,19 @@ const DEPARTMENTS = [
 const INFRASTRUCTURE_HIGHLIGHTS = [
   {
     title: "Automated Tableting & Coating",
-    desc: "High-speed rotary tablet presses with precision weight control and aqueous film coating."
+    desc: "High-speed rotary tablet presses with precision weight control and aqueous film coating at GMP partner units."
   },
   {
     title: "Liquid Oral Filling & Capping",
-    desc: "Sterile automated liquid bottling lines for syrups and oral suspensions with online labelling."
+    desc: "Sterile automated liquid bottling lines for syrups and oral suspensions with online labelling at partner facilities."
   },
   {
     title: "Analytical Testing Laboratories",
-    desc: "Equipped with advanced spectrophotometers, stability chambers, and microbiology test suites."
+    desc: "Equipped with advanced HPLC, spectrophotometers, stability chambers, and microbiology test suites."
   },
   {
-    title: "Parenteral & Injectable Facility",
-    desc: "Aseptic sterile filling units for ampoules and vials following strict particulate standards."
+    title: "Parenteral & Injectable Standards",
+    desc: "Aseptic sterile filling units for ampoules and vials adhering to strict particulate and sterility standards."
   }
 ];
 
@@ -212,7 +212,7 @@ export default function About() {
                 transition={{ duration: 0.55, delay: 0.32 }}
                 className="text-base md:text-lg text-slate-200 leading-relaxed max-w-xl"
               >
-                A pioneering pharmaceutical and Ayurvedic manufacturing enterprise dedicated to therapeutic purity, clinical excellence, and accessible natural healthcare across India.
+                A trusted pharmaceutical, herbal, and Ayurvedic sourcing and distribution enterprise dedicated to therapeutic purity, clinical excellence, and accessible natural healthcare across India.
               </motion.p>
 
               <motion.div
@@ -267,8 +267,8 @@ export default function About() {
               {/* Floating credential cards on right edge */}
               <div className="absolute -right-4 top-1/2 -translate-y-1/2 flex flex-col gap-4">
                 {[
-                  { label: 'ISO 9001:2015 Certified', sub: 'Quality Management System', icon: Award },
-                  { label: 'GMP & WHO-GMP Certified', sub: 'Manufacturing Excellence', icon: ShieldCheck },
+                  { label: 'GMP-Certified Sourcing', sub: 'Audited Partner Units', icon: Award },
+                  { label: '100% Quality Assured', sub: 'Batch Verification', icon: ShieldCheck },
                 ].map((card, i) => {
                   const CardIcon = card.icon;
                   return (
@@ -315,18 +315,18 @@ export default function About() {
                 Our Heritage & Vision
               </span>
               <h2 className="text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">
-                Ancient Heritage Meets Cutting-Edge Science
+                Ancient Heritage Meets Modern Science
               </h2>
               <p className="text-slate-600 leading-relaxed text-base">
-                MODI LIFESCIENCE PRIVATE LIMITED was established with a singular vision: to bridge the gap between ancient Ayurvedic wisdom and modern healthcare needs. Based in Rajasthan, India, we specialize in the precision manufacture of high-quality Ayurvedic, Unani, and allopathic pharmaceutical preparations.
+                MODI LIFESCIENCE PRIVATE LIMITED was established with a singular vision: to bridge the gap between ancient Ayurvedic wisdom and modern healthcare needs. Based in Rajasthan, India, we specialize as a trusted sourcing and marketing partner for high-quality Allopathic, Herbal, and Ayurvedic pharmaceutical preparations, partnering exclusively with GMP-certified manufacturing units.
               </p>
               <p className="text-slate-600 leading-relaxed text-base">
-                Over the years, we have built a stellar reputation for uncompromising quality, authentic formulations, and rigorous testing standards. Our facility is equipped with modern machinery while maintaining the sanctity of traditional preparation methods.
+                Over the years, we have built a stellar reputation for uncompromising quality, authentic formulations, and rigorous batch verification standards. Our manufacturing partners operate under strict WHO-GMP and ISO guidelines while maintaining the sanctity of classical and modern formulation methods.
               </p>
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                  <div className="text-2xl font-black text-[#2E3092]">ISO 9001:2015</div>
-                  <div className="text-xs text-slate-500 font-medium mt-0.5">Certified Manufacturing</div>
+                  <div className="text-2xl font-black text-[#2E3092]">GMP & ISO</div>
+                  <div className="text-xs text-slate-500 font-medium mt-0.5">Partner Standards</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
                   <div className="text-2xl font-black text-[#39B54A]">100% Tested</div>
@@ -343,7 +343,7 @@ export default function About() {
               className="lg:w-1/2 relative"
             >
               <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-100">
-                <img src="/images/manufacturing.jpg" alt="Manufacturing Facility" className="w-full object-cover h-[420px]" />
+                <img src="/images/manufacturing.jpg" alt="GMP Partner Facility" className="w-full object-cover h-[420px]" />
               </div>
             </motion.div>
           </div>
@@ -408,7 +408,7 @@ export default function About() {
               Company Leadership
             </h2>
             <p className="text-slate-600 text-sm md:text-base mt-2">
-              Driven by dedicated healthcare professionals committed to ethical manufacturing, clinical purity, and accessible healthcare solutions.
+              Driven by dedicated healthcare professionals committed to ethical sourcing, clinical purity, and accessible healthcare solutions across India.
             </p>
           </div>
 
@@ -463,7 +463,7 @@ export default function About() {
 
                 <div className="pt-4 flex flex-wrap items-center gap-4 text-xs">
                   <span className="flex items-center gap-1.5 text-slate-300 font-medium">
-                    <ShieldCheck className="w-4 h-4 text-[#39B54A]" /> GMP Compliant Manufacturing
+                    <ShieldCheck className="w-4 h-4 text-[#39B54A]" /> GMP-Certified Manufacturing Partners
                   </span>
                   <span className="flex items-center gap-1.5 text-slate-300 font-medium">
                     <ShieldCheck className="w-4 h-4 text-[#39B54A]" /> Pan-India B2B Distribution
@@ -530,7 +530,7 @@ export default function About() {
               </div>
               <h3 className="text-2xl font-extrabold">Our Mission</h3>
               <p className="text-slate-200 text-sm leading-relaxed">
-                To provide safe, effective, and affordable natural healthcare solutions globally, while promoting the profound healing science of Ayurveda and Unani medicine through continuous innovation, modern manufacturing, and strict clinical standards.
+                To provide safe, effective, and affordable healthcare solutions globally, while promoting the authentic healing sciences of Ayurveda, herbal supplements, and allopathic medicines through rigorous sourcing, quality verification, and strict clinical standards.
               </p>
             </motion.div>
 
@@ -546,25 +546,25 @@ export default function About() {
               </div>
               <h3 className="text-2xl font-extrabold">Our Vision</h3>
               <p className="text-slate-200 text-sm leading-relaxed">
-                To be the most trusted global leader in natural and proprietary pharmaceuticals, recognized worldwide for our uncompromising commitment to purity, sustainability, and the enhancement of human health.
+                To be the most trusted sourcing and distribution partner in natural and proprietary pharmaceuticals, recognized nationwide for our uncompromising commitment to purity, reliable vendor partnerships, and the enhancement of human health.
               </p>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 7. MANUFACTURING INFRASTRUCTURE */}
+      {/* 7. PARTNER MANUFACTURING INFRASTRUCTURE */}
       <section className="py-20 bg-slate-50">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-14">
             <span className="text-xs font-bold text-[#2E3092] uppercase tracking-widest bg-[#EEF0FB] px-3.5 py-1 rounded-full border border-[#2E3092]/20 mb-3 inline-block">
-              State-of-the-Art Plant
+              GMP Partner Facilities
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
-              Manufacturing Infrastructure
+              Partner Manufacturing Infrastructure
             </h2>
             <p className="text-slate-600 mt-2 max-w-xl mx-auto">
-              Engineered with cleanrooms, automated dosage machinery, and controlled environmental zones.
+              Our partner facilities are engineered with sterile cleanrooms, automated dosage machinery, and controlled environmental zones.
             </p>
           </div>
 
@@ -589,10 +589,10 @@ export default function About() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="rounded-2xl overflow-hidden shadow-md h-56">
-              <img src="/images/manufacturing.jpg" alt="Manufacturing Plant" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              <img src="/images/manufacturing.jpg" alt="Partner Manufacturing Plant" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-md h-56">
-              <img src="/images/lab.jpg" alt="Quality Control Lab" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              <img src="/images/lab.jpg" alt="Partner Quality Control Lab" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
             </div>
             <div className="rounded-2xl overflow-hidden shadow-md h-56">
               <img src="/images/products.jpg" alt="Finished Formulations" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
@@ -609,16 +609,16 @@ export default function About() {
               Zero-Tolerance Quality
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
-              4-Stage Quality Control Protocol
+              4-Stage Quality Assurance Protocol
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
             {[
-              { stage: "Stage 1", title: "Raw Material QC", desc: "Chromatographic identification, heavy metals, microbial limits, and botanical purity." },
-              { stage: "Stage 2", title: "In-Process Checks", desc: "Continuous monitoring of granulation, tablet hardness, dissolution rate, and viscosity." },
-              { stage: "Stage 3", title: "Finished Goods Assay", desc: "Assay of active ingredients, uniformity of dosage units, and leak testing." },
-              { stage: "Stage 4", title: "Stability & Shelf Life", desc: "Accelerated & real-time stability chambers validating shelf life and packaging seal." },
+              { stage: "Stage 1", title: "Raw Material Verification", desc: "Chromatographic identification, heavy metals, microbial limits, and botanical purity at partner units." },
+              { stage: "Stage 2", title: "In-Process QC Audits", desc: "Continuous monitoring of granulation, tablet hardness, dissolution rate, and viscosity during batch runs." },
+              { stage: "Stage 3", title: "Finished Batch Assay", desc: "Certificate of Analysis verification, active ingredient assay, and packaging seal integrity checks." },
+              { stage: "Stage 4", title: "Stability & Shelf Life", desc: "Real-time stability validation ensuring formulations maintain full potency throughout shelf life." },
             ].map((st, i) => (
               <motion.div
                 key={i}
@@ -684,7 +684,7 @@ export default function About() {
             Why Partner With MODI LIFESCIENCE?
           </h2>
           <p className="text-slate-200 mb-8 text-base">
-            From formulation R&D to pan-India bulk supply — partner with a manufacturer committed to clinical excellence, regulatory transparency, and punctual delivery.
+            From product sourcing to pan-India bulk supply — partner with a trusted distributor committed to clinical excellence, regulatory transparency, and punctual delivery.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/contact" className="px-8 py-3.5 bg-[#ED1C24] hover:bg-[#C41219] text-white font-bold rounded-xl shadow-lg shadow-[#ED1C24]/30 transition-all text-sm">

@@ -12,62 +12,62 @@ import {
 const SERVICES = [
   {
     icon: Leaf,
-    title: "Ayurvedic Manufacturing",
-    subtitle: "Classical & Proprietary Formulations",
+    title: "Ayurvedic & Herbal Formulations",
+    subtitle: "Classical & Proprietary Remedies",
     color: "green",
     image: "/images/manufacturing.jpg",
-    desc: "Large-scale, GMP-certified production of classical and proprietary Ayurvedic medicines. Our Ayurvedic manufacturing wing handles a wide range of dosage forms including Vati (tablets), Churna (powders), Asava-Arishta (fermented preparations), Taila (medicated oils), and Avaleha (confections).",
+    desc: "Sourcing and marketing of authentic classical and proprietary Ayurvedic and herbal medicines produced exclusively by audited, GMP-certified partner facilities. Our portfolio covers a wide range of dosage forms including Vati (tablets), Churna (powders), Asava-Arishta, Taila (medicated oils), and Avaleha.",
     bullets: [
       "Classical & proprietary Ayurvedic formulations",
       "Vati, Churna, Asava, Arishta, Taila, Avaleha",
-      "100% authentic botanical sourcing",
-      "WHO-GMP compliant production lines",
-      "Full batch documentation & CoA",
+      "100% authentic botanical extract sourcing",
+      "Sourced from WHO-GMP compliant production units",
+      "Full batch documentation & Certificate of Analysis",
     ],
   },
   {
     icon: FlaskConical,
-    title: "Unani Preparations",
-    subtitle: "Authentic Traditional Medicine",
+    title: "Allopathic Formulations",
+    subtitle: "High-Efficacy Pharmaceutical Portfolio",
     color: "skyblue",
     image: "/images/lab.jpg",
-    desc: "Authentic manufacturing of Unani formulations adhering strictly to traditional texts (Hamdard Pharmacopoeia) and modern safety protocols. Our trained hakims and pharmacists ensure every preparation maintains its classical therapeutic efficacy while meeting current regulatory standards.",
+    desc: "Comprehensive portfolio of modern allopathic pharmaceutical preparations sourced from premier GMP & ISO certified manufacturers. Covering antibiotics, analgesics, multivitamins, respiratory, and gastroenterology medicines formulated under rigorous pharmacopoeial (IP/BP/USP) standards.",
     bullets: [
-      "Joshanda, Majoon, Khamira, Sharbat, Rogan",
-      "Formulated by qualified pharmacists",
-      "Strict pharmacopoeia compliance",
-      "Microbiological & heavy metal testing",
-      "Stability studies & shelf-life validation",
+      "Tablets, capsules, syrups, and dry syrups",
+      "Injectable & sterile parenteral formulations",
+      "Strict pharmacopoeial quality compliance (IP/BP)",
+      "Multi-stage microbiological & assay testing",
+      "Proven bioavailability and extended shelf-life stability",
     ],
   },
   {
     icon: Stethoscope,
-    title: "Contract Manufacturing",
-    subtitle: "Third-Party & White-Label",
+    title: "Contract Sourcing & Third-Party Facilitation",
+    subtitle: "B2B Manufacturing Partner Alliances",
     color: "navy",
     image: "/images/products.jpg",
-    desc: "End-to-end third-party manufacturing services for pharma brands, startups, and healthcare companies looking for reliable, GMP-certified production partners. We handle everything from formulation development to final packaging, enabling you to launch under your brand without owning a facility.",
+    desc: "End-to-end third-party manufacturing facilitation for pharma brands, startups, and healthcare distributors. We connect you with vetted, GMP-certified manufacturing partners and manage formulation specifications, packaging coordination, and regulatory compliance from start to finish.",
     bullets: [
-      "Custom formulation & R&D support",
-      "White-label / private-label manufacturing",
-      "Regulatory filing assistance",
-      "Flexible batch sizes (pilot to commercial)",
-      "Timely dispatch with full traceability",
+      "Access to audited GMP-certified partner network",
+      "White-label & private-label brand coordination",
+      "Regulatory documentation & dossier support",
+      "Flexible batch sizes (pilot batches to commercial volumes)",
+      "Punctual dispatch with complete batch traceability",
     ],
   },
   {
     icon: Truck,
-    title: "Bulk Supply & Distribution",
-    subtitle: "Pan-India Wholesale Network",
+    title: "Bulk Supply & Pan-India Distribution",
+    subtitle: "Wholesale Pharmaceutical Network",
     color: "red",
     image: "/images/hero.jpg",
-    desc: "Wholesale supply of standardized herbal extracts, raw material intermediates, and finished pharmaceutical products to hospitals, pharmacy chains, distributors, and institutional buyers across India. We maintain consistent supply chains with real-time batch tracking.",
+    desc: "Nationwide wholesale supply of standardized herbal extracts, raw material intermediates, and finished pharmaceutical products to hospitals, pharmacy chains, distributors, and institutional buyers across India. We maintain reliable supply chains with real-time tracking.",
     bullets: [
-      "Pan-India logistics & distribution network",
-      "Institutional supply (hospitals, clinics)",
-      "Herbal extract & raw material supply",
-      "Cold-chain compliance where required",
-      "Dedicated key-account management",
+      "Pan-India logistics & dedicated distribution network",
+      "Institutional supply (hospitals, nursing homes, clinics)",
+      "Standardized herbal extract & pharmaceutical supply",
+      "Temperature-controlled handling where required",
+      "Dedicated key-account and post-dispatch support",
     ],
   },
 ];
@@ -84,31 +84,31 @@ const CAPABILITIES = [
 ];
 
 const PROCESS_STEPS = [
-  { num: "01", title: "Inquiry & NDA", desc: "Submit your requirement. We sign an NDA and begin preliminary feasibility discussions." },
-  { num: "02", title: "Formulation Planning", desc: "Our R&D team reviews specifications, selects excipients, and proposes a formulation plan with timeline." },
-  { num: "03", title: "Sample Development", desc: "Lab-scale batch is prepared, tested for potency, stability, and regulatory markers." },
-  { num: "04", title: "Client Approval", desc: "Samples submitted for your review. Modifications incorporated. Final formulation sign-off." },
-  { num: "05", title: "Bulk Production", desc: "Approved formulation scaled to commercial batch. GMP-compliant production with real-time QC." },
-  { num: "06", title: "Quality Testing & Release", desc: "Finished goods undergo complete QC: microbiology, potency, dissolution, and packaging integrity." },
-  { num: "07", title: "Dispatch & Support", desc: "Products dispatched with full batch documentation, CoA, and regulatory dossier support." },
+  { num: "01", title: "Inquiry & NDA", desc: "Submit your requirement. We sign an NDA and conduct initial feasibility review." },
+  { num: "02", title: "Partner Selection & Planning", desc: "We match your specifications with our vetted GMP-certified manufacturing partner network and prepare a project plan." },
+  { num: "03", title: "Sample Development", desc: "Sample batch is produced at partner facility and tested for potency, stability, and regulatory markers." },
+  { num: "04", title: "Client Approval", desc: "Samples and analytical reports submitted for your review, with modifications incorporated prior to sign-off." },
+  { num: "05", title: "Commercial Batch Production", desc: "Approved formulation is scaled to commercial batch under strict GMP guidelines and real-time QC oversight." },
+  { num: "06", title: "Quality Testing & Batch Release", desc: "Finished goods undergo comprehensive QC: assay, dissolution, microbiology, and packaging integrity verification." },
+  { num: "07", title: "Dispatch & Regulatory Support", desc: "Consignment dispatched across India with complete batch records, Certificate of Analysis (CoA), and dossier documentation." },
 ];
 
 const WHY_US = [
-  { icon: Award, title: "GMP-Certified Facility", desc: "WHO-GMP and ISO 9001:2015 certified manufacturing infrastructure with modern QC laboratory.", bg: "bg-[#EEF0FB]", color: "text-[#2E3092]" },
-  { icon: Zap, title: "Flexible Batch Sizes", desc: "From pilot batches (10,000 units) to full commercial volumes — scalable as your brand grows.", bg: "bg-[#E8F6FC]", color: "text-[#29ABE2]" },
-  { icon: Shield, title: "Regulatory Support", desc: "Assistance with drug licensing, product registration, and dossier preparation for government submissions.", bg: "bg-[#EDF8EE]", color: "text-[#39B54A]" },
-  { icon: HeartHandshake, title: "White-Label / Private Label", desc: "Manufacture under your own brand. We handle formulation, packaging design coordination, and labelling.", bg: "bg-[#FDF0F1]", color: "text-[#ED1C24]" },
-  { icon: Clock, title: "On-Time Delivery", desc: "Committed production timelines with progress updates at every batch stage.", bg: "bg-[#EEF0FB]", color: "text-[#2E3092]" },
-  { icon: BarChart3, title: "Competitive Pricing", desc: "Transparent cost structures, volume discounts, and long-term partnership pricing for committed buyers.", bg: "bg-[#EDF8EE]", color: "text-[#39B54A]" },
+  { icon: Award, title: "GMP-Certified Partner Network", desc: "Strategic alliances exclusively with WHO-GMP and ISO 9001:2015 certified manufacturing facilities.", bg: "bg-[#EEF0FB]", color: "text-[#2E3092]" },
+  { icon: Zap, title: "Flexible Batch Sizing", desc: "From pilot batches (10,000 units) to large commercial volumes — scalable to match your brand's growth.", bg: "bg-[#E8F6FC]", color: "text-[#29ABE2]" },
+  { icon: Shield, title: "Regulatory Support", desc: "Assistance with drug licensing dossiers, Form 44 submissions, and regulatory compliance records.", bg: "bg-[#EDF8EE]", color: "text-[#39B54A]" },
+  { icon: HeartHandshake, title: "White-Label Facilitation", desc: "Procure finished formulations under your brand name with comprehensive packaging and labelling coordination.", bg: "bg-[#FDF0F1]", color: "text-[#ED1C24]" },
+  { icon: Clock, title: "On-Time Supply", desc: "Committed supply schedules and dedicated account management at every stage of the procurement cycle.", bg: "bg-[#EEF0FB]", color: "text-[#2E3092]" },
+  { icon: BarChart3, title: "Competitive Pricing", desc: "Transparent B2B cost structures, volume benefits, and long-term supply agreements for committed buyers.", bg: "bg-[#EDF8EE]", color: "text-[#39B54A]" },
 ];
 
 const FAQS = [
-  { q: "What is your minimum order quantity (MOQ) for contract manufacturing?", a: "Our MOQ typically starts at 10,000 units for tablets/capsules and 5,000 bottles for liquid preparations. We can discuss pilot batch options for new product launches." },
-  { q: "What certifications does your facility hold?", a: "Our facility is ISO 9001:2015 certified and operates under GMP (Good Manufacturing Practices) guidelines. All products are manufactured in compliance with Indian Pharmacopoeia (IP) and WHO-GMP standards." },
-  { q: "Can you handle custom formulation development?", a: "Yes — our R&D team can develop new formulations based on your specifications, including novel delivery systems, flavour masking, extended-release, and paediatric formulations." },
-  { q: "Do you provide regulatory support for product licensing?", a: "We assist with Drug Licence applications, Form 44 submissions, and product registration dossiers. Our regulatory team has experience with CDSCO and State Drug Authority requirements." },
-  { q: "How long does the complete contract manufacturing process take?", a: "Typical timelines are: Formulation development (4-8 weeks), Sample approval (2-3 weeks), Bulk production (2-4 weeks depending on batch size). We provide a detailed project timeline at project initiation." },
-  { q: "Do you offer private-label / white-label packaging?", a: "Yes. We manufacture products under your brand name. We coordinate with packaging vendors for labels, cartons, and inserts, and ship ready-to-market units." },
+  { q: "What is the minimum order quantity (MOQ) for third-party contract sourcing?", a: "MOQ typically starts at 10,000 units for solid dosage forms (tablets/capsules) and 5,000 bottles for liquid syrups. We can also coordinate pilot batches for new product rollouts." },
+  { q: "What certifications do your partner manufacturing facilities hold?", a: "All our manufacturing partner facilities hold WHO-GMP certification and ISO 9001:2015 accreditation. Formulations are manufactured in strict compliance with Indian Pharmacopoeia (IP) and CDSCO standards." },
+  { q: "Can you assist with custom formulation coordination?", a: "Yes — through our technical team and partner R&D laboratories, we facilitate custom formulation development including sustained-release, pediatric suspensions, and novel herbal blends." },
+  { q: "Do you provide regulatory support and batch documentation?", a: "Yes. Every consignment is accompanied by a Certificate of Analysis (CoA), batch release records, and regulatory dossier assistance for state drug authority submissions." },
+  { q: "What is the typical timeline for third-party contract supply?", a: "Standard timelines are: Formulation and feasibility (2-4 weeks), Sample review (2-3 weeks), and Bulk production & dispatch (2-4 weeks depending on batch size)." },
+  { q: "Do you offer private-label / white-label packaging coordination?", a: "Yes. We coordinate with accredited packaging and printing vendors for carton designs, foil printing, and labels, delivering market-ready units under your brand." },
 ];
 
 const colorMap: Record<string, { badge: string; iconBox: string; iconColor: string; btn: string }> = {
@@ -177,7 +177,7 @@ export default function Services() {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-[#39B54A]/20 border border-[#39B54A]/40 text-[#52C762] text-xs font-semibold uppercase tracking-wider backdrop-blur-md">
-                  <Shield className="w-3.5 h-3.5 text-[#39B54A]" /> ISO 9001:2015 & GMP Certified Manufacturing
+                  <Shield className="w-3.5 h-3.5 text-[#39B54A]" /> GMP & ISO Compliant Partner Facilities
                 </span>
               </motion.div>
 
@@ -189,7 +189,7 @@ export default function Services() {
               >
                 Pharmaceutical{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29ABE2] to-[#39B54A]">
-                  Manufacturing
+                  Sourcing & Supply
                 </span>{' '}
                 Services
               </motion.h1>
@@ -200,7 +200,7 @@ export default function Services() {
                 transition={{ duration: 0.55, delay: 0.32 }}
                 className="text-base md:text-lg text-slate-200 leading-relaxed max-w-xl"
               >
-                From Ayurvedic heritage formulations to modern contract manufacturing — MODI LIFESCIENCE delivers end-to-end pharmaceutical solutions with unwavering quality at every stage.
+                From Ayurvedic and herbal remedies to allopathic contract sourcing — MODI LIFESCIENCE delivers end-to-end pharmaceutical solutions with verified quality at every stage.
               </motion.p>
 
               <motion.div
@@ -230,7 +230,7 @@ export default function Services() {
                 transition={{ duration: 0.5, delay: 0.54 }}
                 className="flex flex-wrap gap-3 pt-2"
               >
-                {['GMP Certified', 'WHO-GMP Guidelines', 'CDSCO Compliant', 'IP Standards'].map((b, i) => (
+                {['GMP Partner Network', 'WHO-GMP Compliant', 'CDSCO Regulated', 'IP Standards'].map((b, i) => (
                   <div
                     key={i}
                     className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm"
@@ -253,7 +253,7 @@ export default function Services() {
                 <div className="rounded-3xl overflow-hidden shadow-2xl border-2 border-white/10 aspect-[4/5]">
                   <img
                     src="/images/manufacturing.jpg"
-                    alt="GMP Manufacturing Facility"
+                    alt="GMP Partner Manufacturing Facility"
                     className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#12133D]/60 via-transparent to-transparent" />
@@ -265,17 +265,17 @@ export default function Services() {
                   transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
                   className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md px-5 py-3 rounded-2xl border border-white shadow-xl text-slate-900"
                 >
-                  <div className="text-lg font-black text-[#2E3092]">ISO 9001:2015</div>
-                  <div className="text-xs text-slate-600 font-semibold">Certified Facility</div>
+                  <div className="text-lg font-black text-[#2E3092]">GMP & ISO</div>
+                  <div className="text-xs text-slate-600 font-semibold">Partner Standards</div>
                 </motion.div>
               </motion.div>
 
               {/* Floating stat cards */}
               <div className="absolute -right-4 top-1/2 -translate-y-1/2 flex flex-col gap-4">
                 {[
-                  { label: 'GMP & WHO-GMP Certified', sub: 'Manufacturing Standards', icon: Award },
+                  { label: 'GMP-Certified Sourcing', sub: 'Partner Manufacturing Standards', icon: Award },
                   { label: '8 Dosage Forms Handled', sub: 'Tablets to Injectables', icon: Package },
-                  { label: 'End-to-End Support', sub: 'R&D to Dispatch', icon: HeartHandshake },
+                  { label: 'End-to-End Support', sub: 'Sourcing to Dispatch', icon: HeartHandshake },
                 ].map((card, i) => {
                   const CardIcon = card.icon;
                   return (
@@ -315,7 +315,7 @@ export default function Services() {
               Our Core Services
             </h2>
             <p className="text-slate-600 mt-3 max-w-2xl mx-auto">
-              Four pillars of excellence driving MODI LIFESCIENCE's pharmaceutical manufacturing division.
+              Four pillars of excellence driving MODI LIFESCIENCE's pharmaceutical sourcing and distribution operations.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
@@ -414,11 +414,11 @@ export default function Services() {
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-14">
             <span className="text-xs font-bold text-[#39B54A] uppercase tracking-widest bg-[#39B54A]/10 px-3.5 py-1 rounded-full border border-[#39B54A]/20 mb-3 inline-block">
-              Dosage Forms We Handle
+              Dosage Forms Handled
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Our Manufacturing Capabilities</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Our Sourcing Capabilities</h2>
             <p className="text-slate-300 mt-3 max-w-xl mx-auto">
-              Versatile infrastructure capable of producing 8 major pharmaceutical dosage forms under one GMP-certified roof.
+              Versatile partner network capable of delivering 8 major pharmaceutical dosage forms produced under strict GMP standards.
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -444,16 +444,16 @@ export default function Services() {
         </div>
       </section>
 
-      {/* 5. CONTRACT MANUFACTURING PROCESS */}
+      {/* 5. CONTRACT SOURCING & SUPPLY PROCESS */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
           <div className="text-center mb-14">
             <span className="text-xs font-bold text-[#2E3092] uppercase tracking-widest bg-[#EEF0FB] px-3.5 py-1 rounded-full border border-[#2E3092]/20 mb-3 inline-block">
               Step-by-Step Workflow
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">Our Manufacturing Process</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">Our Sourcing & Supply Process</h2>
             <p className="text-slate-600 mt-3 max-w-xl mx-auto">
-              A transparent, quality-first process from your first inquiry to final product dispatch.
+              A transparent, quality-first process from your initial inquiry to verified dispatch.
             </p>
           </div>
           <div className="relative">
@@ -490,7 +490,7 @@ export default function Services() {
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-14">
             <span className="text-xs font-bold text-[#39B54A] uppercase tracking-widest bg-[#EDF8EE] px-3.5 py-1 rounded-full border border-[#39B54A]/30 mb-3 inline-block">
-              Contract Manufacturing Partner
+              B2B Sourcing Partner
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
               Why Choose MODI LIFESCIENCE?
@@ -534,9 +534,9 @@ export default function Services() {
               <HeartHandshake className="w-8 h-8 text-[#29ABE2]" />
             </div>
             <div className="flex-1 text-center md:text-left">
-              <h3 className="text-xl md:text-2xl font-extrabold mb-1">Need Bulk Supply or a Manufacturing Partner?</h3>
+              <h3 className="text-xl md:text-2xl font-extrabold mb-1">Need Bulk Supply or a Sourcing Partner?</h3>
               <p className="text-slate-200 text-sm leading-relaxed">
-                We specialize in contract manufacturing, white-label pharma, and wholesale supply across India. Our team responds within 24 hours.
+                We specialize in contract sourcing, white-label procurement, and wholesale pharma supply across India. Our team responds within 24 hours.
               </p>
             </div>
             <Link
@@ -597,9 +597,9 @@ export default function Services() {
       {/* 8. CERTIFICATIONS STRIP */}
       <section className="py-12 bg-slate-50 border-y border-slate-200">
         <div className="container mx-auto px-4 max-w-4xl">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">Certifications & Compliance</p>
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-8">Partner Standards & Accreditations</p>
           <div className="flex flex-wrap items-center justify-center gap-6">
-            {["ISO 9001:2015", "GMP Certified", "WHO-GMP Guidelines", "Indian Pharmacopoeia (IP)", "CDSCO Compliant"].map((cert, i) => (
+            {["ISO 9001:2015 Partners", "GMP-Certified Units", "WHO-GMP Guidelines", "Indian Pharmacopoeia (IP)", "CDSCO Compliant"].map((cert, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -620,10 +620,10 @@ export default function Services() {
       <section className="py-20 bg-gradient-to-r from-[#1E2065] to-[#0E1033] text-white">
         <div className="container mx-auto px-4 text-center max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4">
-            Ready to Partner with a GMP-Certified Manufacturer?
+            Ready to Partner with MODI LIFESCIENCE?
           </h2>
           <p className="text-slate-200 mb-8">
-            Send us your formulation brief, MOQ requirement, or general inquiry. Our business development team responds within 24 hours.
+            Send us your product specifications, volume requirements, or partnership inquiry. Our team responds within 24 hours.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/contact" className="w-full sm:w-auto px-8 py-3.5 bg-[#ED1C24] hover:bg-[#C41219] text-white font-bold rounded-xl shadow-lg shadow-[#ED1C24]/30 transition-all text-sm">
@@ -633,7 +633,7 @@ export default function Services() {
               <Phone className="w-4 h-4" /> +91 63760 19655
             </a>
             <a 
-              href="https://wa.me/916376019655?text=Hello%20MODI%20LIFESCIENCE,%20I%20want%20to%20inquire%20about%20third-party%20manufacturing%20services."
+              href="https://wa.me/916376019655?text=Hello%20MODI%20LIFESCIENCE,%20I%20want%20to%20inquire%20about%20third-party%20sourcing%20and%20supply%20services."
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-3.5 bg-[#39B54A] hover:bg-[#2B8C39] text-white font-semibold rounded-xl transition-all text-sm flex items-center justify-center gap-2 shadow-md"
